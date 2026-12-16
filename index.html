@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>استوديو أولويات الثغرات KEV + EPSS + CVSS | Vulnerability Prioritization Studio — المبرمج مرتضى</title>
+<meta name="description" content="رتّب ثغراتك بما يُستغَل فعلياً: كتالوج CISA KEV الحي + احتمال الاستغلال EPSS من FIRST + خطورة CVSS 3.1، بلوحة تحكم حقيقية. By Programmer Mortada.">
+<style>
+:root{--bg:#070b16;--bg2:#0b1224;--card:rgba(255,255,255,.055);--card2:rgba(255,255,255,.09);--line:rgba(148,184,255,.18);--txt:#eef3ff;--mut:#9fb0d0;--acc:#38e1c6;--acc2:#6ea8ff;--red:#ff4d5e;--org:#ff9f43;--yel:#ffd166;--grn:#3ddc97;--rad:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(1100px 600px at 85% -10%,#14305e 0,transparent 60%),radial-gradient(900px 500px at 0 110%,#0d3b3a 0,transparent 55%),linear-gradient(180deg,var(--bg),var(--bg2));color:var(--txt);min-height:100vh}
+a{color:var(--acc)}button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:18px 16px 110px}
+header.hero{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:26px 24px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(135deg,rgba(56,225,198,.12),rgba(110,168,255,.08) 45%,rgba(255,77,94,.08));backdrop-filter:blur(14px);box-shadow:0 24px 60px rgba(0,0,0,.45);animation:rise .6s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.shield{width:86px;height:86px;flex:0 0 auto;position:relative}
+.shield svg{width:100%;height:100%;overflow:visible}
+.shield .sweep{transform-origin:50px 50px;animation:sweep 5s linear infinite}
+@keyframes sweep{to{transform:rotate(360deg)}}
+.shield .pulse{animation:pulse 2.2s ease-in-out infinite;transform-origin:50px 50px}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+h1{margin:0;font-size:clamp(24px,4vw,38px);line-height:1.25}
+.sub{color:var(--mut);margin:8px 0 0;max-width:760px;line-height:1.8}
+.credit{margin-top:10px;font-weight:800;color:var(--acc)}
+.heroBtns{margin-inline-start:auto;display:flex;gap:10px;flex-wrap:wrap}
+.btn{min-height:44px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 16px;cursor:pointer;transition:transform .18s,background .18s,border-color .18s;font-weight:700}
+.btn:hover{transform:translateY(-2px);border-color:var(--acc)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:linear-gradient(135deg,#07856e,#2456c8);border:none;color:#fff;box-shadow:0 10px 26px rgba(47,123,255,.35)}
+.btn.danger{border-color:rgba(255,77,94,.5);color:#ffb3ba}
+.btn.small{padding:8px 12px;font-size:13px;border-radius:9px;min-height:44px}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+section.card{margin-top:18px;padding:20px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card);backdrop-filter:blur(12px);animation:rise .6s ease both}
+h2{margin:0 0 6px;font-size:21px;display:flex;align-items:center;gap:10px}
+h2 .ic{width:30px;height:30px;display:inline-grid;place-items:center;border-radius:9px;background:rgba(56,225,198,.14);transition:transform .25s}
+section.card:hover h2 .ic{transform:rotate(-8deg) scale(1.12)}
+.hint{color:var(--mut);line-height:1.8;margin:4px 0 14px;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:12px}
+.kpi{padding:16px 14px;border-radius:16px;background:linear-gradient(160deg,var(--card2),rgba(255,255,255,.02));border:1px solid var(--line);position:relative;overflow:hidden;transition:transform .2s}
+.kpi:hover{transform:translateY(-3px)}
+.kpi::after{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:4px;background:var(--kc,var(--acc))}
+.kpi .v{font-size:30px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi .l{color:var(--mut);font-size:13px;margin-top:4px;line-height:1.5}
+.kpi .ic{position:absolute;inset-inline-end:10px;top:10px;font-size:18px;opacity:.85;transition:transform .3s}
+.kpi:hover .ic{transform:scale(1.35) rotate(-10deg)}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px;margin-top:14px}
+.chart{padding:14px;border:1px solid var(--line);border-radius:16px;background:rgba(0,0,0,.18)}
+.chart h3{margin:0 0 10px;font-size:15px}
+.donutWrap{display:flex;align-items:center;gap:14px}
+.legend{font-size:13px;color:var(--mut);line-height:2}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px}
+.barRow{display:grid;grid-template-columns:86px 1fr 44px;gap:8px;align-items:center;font-size:13px;margin:7px 0}
+.barTrack{height:12px;border-radius:7px;background:rgba(255,255,255,.08);overflow:hidden}
+.barFill{height:100%;border-radius:7px;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.tab{min-height:44px;padding:11px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:800;transition:all .2s}
+.tab:hover{transform:translateY(-2px)}
+.tab[aria-selected="true"]{background:linear-gradient(135deg,#07856e,#2456c8);color:#fff;border-color:transparent;box-shadow:0 10px 24px rgba(47,123,255,.3)}
+.panel{display:none}.panel.on{display:block;animation:rise .45s ease both}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px}
+label.f{display:block;font-size:13px;color:var(--mut);margin:10px 0 5px;font-weight:700}
+input[type=text],input[type=number],input[type=search],select,textarea{min-height:44px;width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.28);color:var(--txt)}
+textarea{min-height:118px;resize:vertical;line-height:1.7}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:0 0 auto}.grow{flex:1 1 180px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{color:var(--mut);font-size:12px;white-space:nowrap}
+tr:hover td{background:rgba(255,255,255,.03)}
+.tblWrap{overflow-x:auto}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:900;white-space:nowrap}
+.b-P1{background:rgba(255,77,94,.2);color:#ff8b96;border:1px solid rgba(255,77,94,.55)}
+.b-P2{background:rgba(255,159,67,.18);color:#ffb877;border:1px solid rgba(255,159,67,.5)}
+.b-P3{background:rgba(255,209,102,.15);color:#ffd166;border:1px solid rgba(255,209,102,.45)}
+.b-P4{background:rgba(61,220,151,.14);color:#3ddc97;border:1px solid rgba(61,220,151,.45)}
+.b-kev{background:rgba(255,77,94,.16);color:#ff8b96}
+.b-ransom{background:rgba(178,102,255,.18);color:#cf9fff}
+.b-ok{background:rgba(61,220,151,.14);color:#3ddc97}
+.b-mut{background:rgba(255,255,255,.08);color:var(--mut)}
+.scoreBar{width:86px;height:9px;border-radius:6px;background:rgba(255,255,255,.09);overflow:hidden;margin-top:4px}
+.scoreFill{height:100%;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.mono{font-family:ui-monospace,Consolas,monospace;direction:ltr;unicode-bidi:embed}
+.mut{color:var(--mut)} .small{font-size:13px} .over{color:#ff8b96;font-weight:900}
+.empty{padding:26px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:16px;line-height:1.9}
+.log{max-height:220px;overflow:auto;font-size:13px;line-height:1.9;color:var(--mut)}
+.log b{color:var(--txt)}
+.toast{position:fixed;bottom:calc(22px + env(safe-area-inset-bottom,0px));inset-inline-start:50%;transform:translateX(-50%) translateY(20px);background:#101b33;border:1px solid var(--acc);color:var(--txt);padding:12px 20px;border-radius:14px;opacity:0;pointer-events:none;transition:all .3s;z-index:80;max-width:92vw;text-align:center;box-shadow:0 18px 44px rgba(0,0,0,.5)}
+[dir=rtl] .toast{transform:translateX(50%) translateY(20px)}
+.toast.on{opacity:1;transform:translateX(-50%)}
+[dir=rtl] .toast.on{transform:translateX(50%)}
+details{border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:10px;background:rgba(0,0,0,.15)}
+summary{cursor:pointer;font-weight:800;padding:10px 0;min-height:44px}
+details p,details li{color:var(--mut);line-height:1.9;font-size:14px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:10px 14px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.25);cursor:pointer;font-weight:700;transition:all .18s}
+.seg button[aria-pressed="true"]{background:linear-gradient(135deg,#07856e,#2456c8);color:#fff;border-color:transparent}
+.cvssBig{font-size:56px;font-weight:900;line-height:1}
+footer{margin-top:22px;color:var(--mut);text-align:center;line-height:1.9;font-size:14px}
+/* Sabouna */
+#sabBtn{position:fixed;bottom:calc(22px + env(safe-area-inset-bottom,0px));inset-inline-end:calc(22px + env(safe-area-inset-right,0px));width:68px;height:68px;border-radius:50%;border:3px solid rgba(255,255,255,.35);background:radial-gradient(circle at 32% 28%,#ff8a94,#e8263a 55%,#a30f20);cursor:pointer;z-index:70;box-shadow:0 16px 38px rgba(232,38,58,.45);transition:transform .2s;animation:bob 3s ease-in-out infinite}
+#sabBtn:hover{transform:scale(1.1)}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -6px}}
+#sabBtn .eye{position:absolute;top:22px;width:15px;height:19px;background:#fff;border-radius:50%;overflow:hidden}
+#sabBtn .eye.l{inset-inline-start:15px}#sabBtn .eye.r{inset-inline-end:15px}
+#sabBtn .pupil{position:absolute;left:50%;top:50%;width:7px;height:9px;margin:-4.5px 0 0 -3.5px;background:#141414;border-radius:50%;transition:transform .08s linear}
+#sabPanel{position:fixed;bottom:calc(102px + env(safe-area-inset-bottom,0px));inset-inline-end:calc(22px + env(safe-area-inset-right,0px));width:min(390px,calc(100vw - 32px));max-height:min(560px,calc(100dvh - 130px));display:flex;flex-direction:column;border-radius:22px;border:1px solid var(--line);background:rgba(11,18,36,.97);backdrop-filter:blur(16px);z-index:71;box-shadow:0 30px 70px rgba(0,0,0,.6);opacity:0;transform:translateY(16px) scale(.97);pointer-events:none;transition:all .28s cubic-bezier(.2,.9,.3,1.2)}
+#sabPanel.on{opacity:1;transform:none;pointer-events:auto}
+.sabHead{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.sabHead .ball{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ff8a94,#e8263a 60%,#a30f20);flex:0 0 auto}
+.sabMsgs{padding:14px;overflow-y:auto;flex:1;min-height:0;display:flex;flex-direction:column;gap:9px;min-height:150px}
+.msg{padding:10px 13px;border-radius:15px;line-height:1.75;font-size:14px;max-width:92%;white-space:pre-wrap;word-break:break-word}
+.msg.bot{background:rgba(255,255,255,.07);align-self:flex-start;border-start-start-radius:4px}
+.msg.me{background:linear-gradient(135deg,#07856e,#2456c8);color:#fff;align-self:flex-end;border-end-end-radius:4px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;padding:0 14px 10px}
+.chip{font-size:12.5px;padding:10px 13px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);cursor:pointer;transition:all .18s}
+.chip:hover{border-color:var(--acc);transform:translateY(-1px)}
+.sabIn{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+.sabIn input{flex:1}
+.typing i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-inline-end:3px;animation:tp 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-5px);opacity:1}}
+.srOnly{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.srOnly:focus-visible+label,.srOnly:focus+label{outline:3px solid var(--acc);outline-offset:2px}
+.tblWrap{box-shadow:inset -18px 0 18px -18px rgba(56,225,198,.55)}
+@media(max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}.kpi .v{font-size:24px}.heroBtns{margin-inline-start:0}th,td{padding:8px 6px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{#sabBtn,#sabPanel,.tabs,.heroBtns,.noPrint,.btn,select,input,textarea,label.f{display:none!important}.legend,.kpi .l,th,.log,.chart h3{color:#333!important}.kpi .v,h1,h2{color:#111!important}.panel{display:block!important}body{background:#fff;color:#111}section.card,header.hero{border-color:#bbb;background:#fff;box-shadow:none}.mut,.hint,.sub{color:#444}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="shield" aria-hidden="true"><svg viewBox="0 0 100 100">
+    <defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38e1c6"/><stop offset="1" stop-color="#6ea8ff"/></linearGradient></defs>
+    <g class="sweep"><path d="M50 50 L50 6 A44 44 0 0 1 81 19 Z" fill="rgba(56,225,198,.18)"/></g>
+    <circle cx="50" cy="50" r="44" fill="none" stroke="rgba(110,168,255,.35)" stroke-dasharray="4 6"/>
+    <circle cx="50" cy="50" r="31" fill="none" stroke="rgba(110,168,255,.22)"/>
+    <g class="pulse"><path d="M50 24 L68 31 V48 C68 62 60 71 50 77 C40 71 32 62 32 48 V31 Z" fill="rgba(56,225,198,.14)" stroke="url(#sg)" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M41 50 l6 6 l12 -13" fill="none" stroke="#38e1c6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </svg></div>
+  <div>
+    <h1 data-i18n="title"></h1>
+    <p class="sub" data-i18n="subtitle"></p>
+    <div class="credit" data-i18n="credit"></div>
+  </div>
+  <div class="heroBtns">
+    <button class="btn" id="langBtn" type="button"></button>
+    <button class="btn" id="printBtn" type="button" data-i18n="print"></button>
+  </div>
+</header>
+
+<section class="card" id="dashCard">
+  <h2><span class="ic">📊</span><span data-i18n="dash"></span></h2>
+  <p class="hint" data-i18n="dashHint"></p>
+  <div class="kpis" id="kpis"></div>
+  <div class="charts">
+    <div class="chart"><h3 data-i18n="chPriority"></h3><div class="donutWrap"><svg id="donut" width="132" height="132" viewBox="0 0 132 132" role="img"></svg><div class="legend" id="donutLegend"></div></div></div>
+    <div class="chart"><h3 data-i18n="chEpss"></h3><div id="epssBars"></div></div>
+    <div class="chart"><h3 data-i18n="chVendors"></h3><div id="vendorBars"></div></div>
+    <div class="chart"><h3 data-i18n="chYears"></h3><div id="yearBars"></div></div>
+  </div>
+</section>
+
+<div class="tabs" role="tablist" id="tabs">
+  <button class="tab" role="tab" id="tab-triage" data-tab="triage" aria-controls="panel-triage" aria-selected="true" data-i18n="tabTriage"></button>
+  <button class="tab" role="tab" id="tab-catalog" data-tab="catalog" aria-controls="panel-catalog" aria-selected="false" data-i18n="tabCatalog"></button>
+  <button class="tab" role="tab" id="tab-cvss" data-tab="cvss" aria-controls="panel-cvss" aria-selected="false" data-i18n="tabCvss"></button>
+  <button class="tab" role="tab" id="tab-report" data-tab="report" aria-controls="panel-report" aria-selected="false" data-i18n="tabReport"></button>
+</div>
+
+<section class="card panel on" id="panel-triage" role="tabpanel" aria-labelledby="tab-triage">
+  <h2><span class="ic">🎯</span><span data-i18n="triageT"></span></h2>
+  <p class="hint" data-i18n="triageHint"></p>
+  <div class="grid2">
+    <div>
+      <label class="f" for="importText" data-i18n="importLbl"></label>
+      <textarea id="importText" spellcheck="false"></textarea>
+      <div class="row" style="margin-top:10px">
+        <button class="btn primary" id="importBtn" type="button" data-i18n="importBtn"></button>
+        <input type="file" id="importFile" accept=".csv,.txt,.json" class="srOnly"><label class="btn" for="importFile" data-i18n="uploadBtn" style="cursor:pointer"></label>
+      </div>
+      <p class="hint small" data-i18n="importFmt"></p>
+    </div>
+    <div>
+      <label class="f" for="oneCve" data-i18n="oneCve"></label>
+      <input type="text" id="oneCve" class="mono" placeholder="CVE-2024-3400" spellcheck="false">
+      <label class="f" for="oneAsset" data-i18n="asset"></label>
+      <input type="text" id="oneAsset" placeholder="fw-01 / server / laptop…">
+      <div class="grid2" style="gap:10px">
+        <div><label class="f" for="oneExposure" data-i18n="exposure"></label>
+          <select id="oneExposure"><option value="internet" data-i18n="internet"></option><option value="internal" data-i18n="internal"></option></select></div>
+        <div><label class="f" for="oneCrit" data-i18n="criticality"></label>
+          <select id="oneCrit"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option></select></div>
+        <div><label class="f" for="oneCvss" data-i18n="cvssOpt"></label>
+          <input type="number" id="oneCvss" min="0" max="10" step="0.1" placeholder="—"></div>
+      </div>
+      <div class="row" style="margin-top:12px"><button class="btn primary" id="addBtn" type="button" data-i18n="addBtn"></button></div>
+    </div>
+  </div>
+  <hr style="border-color:var(--line);margin:20px 0">
+  <div class="row noPrint">
+    <button class="btn primary" id="enrichBtn" type="button" data-i18n="enrichBtn"></button>
+    <span class="mut small" id="syncState"></span>
+    <span class="grow"></span>
+    <select id="filterP" style="width:auto"><option value="" data-i18n="allP"></option><option>P1</option><option>P2</option><option>P3</option><option>P4</option></select>
+    <select id="filterS" style="width:auto"><option value="" data-i18n="allS"></option><option value="open" data-i18n="stOpen"></option><option value="mitigated" data-i18n="stMit"></option><option value="patched" data-i18n="stPatch"></option><option value="accepted" data-i18n="stAcc"></option></select>
+    <input type="search" id="filterQ" style="width:190px" data-i18n-ph="searchPh">
+  </div>
+  <div id="tableWrap" style="margin-top:14px"></div>
+</section>
+
+<section class="card panel" id="panel-catalog" role="tabpanel" aria-labelledby="tab-catalog">
+  <h2><span class="ic">🛰️</span><span data-i18n="catalogT"></span></h2>
+  <p class="hint" data-i18n="catalogHint"></p>
+  <div class="row">
+    <button class="btn primary" id="loadKevBtn" type="button" data-i18n="loadKev"></button>
+    <input type="file" id="kevFile" accept=".json" class="srOnly"><label class="btn" for="kevFile" data-i18n="kevFileBtn" style="cursor:pointer"></label>
+    <span class="mut small" id="kevState"></span>
+  </div>
+  <div class="row" style="margin-top:14px">
+    <input type="search" id="catQ" class="grow" data-i18n-ph="catSearchPh">
+    <select id="catFilter" style="width:auto"><option value="" data-i18n="catAll"></option><option value="ransom" data-i18n="catRansom"></option><option value="recent" data-i18n="catRecent"></option><option value="overdue" data-i18n="catOverdue"></option></select>
+  </div>
+  <div id="catWrap" style="margin-top:14px"></div>
+</section>
+
+<section class="card panel" id="panel-cvss" role="tabpanel" aria-labelledby="tab-cvss">
+  <h2><span class="ic">🧮</span><span data-i18n="cvssT"></span></h2>
+  <p class="hint" data-i18n="cvssHint"></p>
+  <div class="grid2">
+    <div id="cvssControls"></div>
+    <div>
+      <div class="mut small" data-i18n="baseScore"></div>
+      <div class="row" style="align-items:baseline"><span class="cvssBig" id="cvssScore">0.0</span><span class="badge b-mut" id="cvssSev"></span></div>
+      <label class="f" for="cvssVector" data-i18n="vector"></label>
+      <input type="text" id="cvssVector" class="mono" spellcheck="false">
+      <div class="row" style="margin-top:10px">
+        <button class="btn" id="parseVectorBtn" type="button" data-i18n="parseVector"></button>
+        <button class="btn" id="copyVectorBtn" type="button" data-i18n="copyVector"></button>
+      </div>
+      <label class="f" for="applyCve" data-i18n="applyLbl"></label>
+      <div class="row"><input type="text" id="applyCve" class="mono grow" placeholder="CVE-…"><button class="btn primary" id="applyCvssBtn" type="button" data-i18n="applyBtn"></button></div>
+      <p class="hint small" data-i18n="cvssNote"></p>
+    </div>
+  </div>
+</section>
+
+<section class="card panel" id="panel-report" role="tabpanel" aria-labelledby="tab-report">
+  <h2><span class="ic">📋</span><span data-i18n="reportT"></span></h2>
+  <div class="row noPrint">
+    <button class="btn primary" id="exportCsvBtn" type="button" data-i18n="exportCsv"></button>
+    <button class="btn" id="exportJsonBtn" type="button" data-i18n="exportJson"></button>
+    <button class="btn" id="copyPlanBtn" type="button" data-i18n="copyPlan"></button>
+    <button class="btn danger" id="clearBtn" type="button" data-i18n="clearAll"></button>
+  </div>
+  <div id="planWrap" style="margin-top:16px"></div>
+  <h3 data-i18n="howT" style="margin:22px 0 4px"></h3>
+  <div id="howWrap"></div>
+  <h3 data-i18n="logT" style="margin:22px 0 8px"></h3>
+  <div class="log" id="eventLog"></div>
+</section>
+
+<footer><span data-i18n="foot"></span><br><b data-i18n="credit"></b></footer>
+</div>
+
+<button id="sabBtn" type="button" aria-label="Sabouna AI" aria-expanded="false" aria-controls="sabPanel"><span class="eye l"><span class="pupil"></span></span><span class="eye r"><span class="pupil"></span></span></button>
+<div id="sabPanel" role="dialog" aria-label="Sabouna AI" inert>
+  <div class="sabHead"><span class="ball" aria-hidden="true"></span><div><b data-i18n="sabName"></b><div class="mut small" data-i18n="sabSub"></div></div>
+  <span class="grow"></span><button class="btn small" id="sabClose" type="button">✕</button></div>
+  <div class="sabMsgs" id="sabMsgs" role="log" aria-live="polite"></div>
+  <div class="chips" id="sabChips"></div>
+  <div class="sabIn"><input id="sabInput" type="text" data-i18n-ph="sabPh"><button class="btn primary" id="sabSend" type="button" data-i18n="send"></button></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+"use strict";
+/* ===== i18n ===== */
+const I18N={
+ar:{dir:"rtl",langBtn:"English",title:"استوديو أولويات الثغرات — KEV + EPSS + CVSS",
+subtitle:"رتّب إصلاح الثغرات بما يُستغَل فعلياً لا برقم الخطورة وحده: كتالوج CISA KEV الحي للثغرات المستغَلّة في الواقع، واحتمال الاستغلال EPSS من FIRST، وخطورة CVSS 3.1، مع تعرّض أصولك وأهميتها — وكل الحسابات شفافة وتعمل في متصفحك.",
+credit:"المبرمج مرتضى | Programmer Mortada",print:"🖨️ طباعة",
+dash:"لوحة التحكم الحية",dashHint:"مؤشرات محسوبة لحظياً من ثغراتك المتتبَّعة وحالة مزامنة كتالوج KEV. لا أرقام زينة: كل رقم هنا من بياناتك الفعلية. مؤشرا P1 والتأخير للمفتوحة فقط، وبقية المؤشرات والرسوم لكل الحالات.",
+chPriority:"التوزيع حسب الأولوية",chEpss:"توزيع احتمال الاستغلال EPSS",chVendors:"أكثر المورّدين في قائمتك (من KEV)",chYears:"إضافات KEV حسب سنة CVE في قائمتك",
+tabTriage:"🎯 فرز الثغرات",tabCatalog:"🛰️ كتالوج KEV الحي",tabCvss:"🧮 حاسبة CVSS 3.1",tabReport:"📋 خطة الإصلاح والتقرير",
+triageT:"فرز الثغرات وترتيب الإصلاح",triageHint:"الصق قائمة CVE من ماسح الثغرات أو تقريرك، ثم اضغط «إثراء حي» لمطابقتها مع كتالوج CISA KEV وجلب EPSS من FIRST. الدرجة شفافة: KEV ‏35 + فدية 10 + EPSS حتى 30 + CVSS حتى 15 + تعرّض حتى 6 + أهمية حتى 4 = 100، وتفكيكها ظاهر في تفاصيل كل صف. KEV مكشوفة للإنترنت = P1 دائماً وأي KEV = P2 على الأقل. مهل SLA سياسة هذا المشروع (3/14/30/90) وتُحسب من يوم إضافتك الثغرة هنا، لا من تاريخ اكتشاف الماسح.",
+importLbl:"الصق نصاً أو CSV فيه معرفات CVE",importBtn:"استيراد",uploadBtn:"📁 رفع ملف",
+importFmt:"صيغ مدعومة: أي نص فيه CVE-YYYY-NNNN، أو CSV بأعمدة cve,asset,exposure,criticality,cvss (exposure: internet/internal). التكرار لنفس CVE+الأصل يُدمج ولا يُضاعف.",
+oneCve:"أو أضف ثغرة واحدة (CVE)",asset:"الأصل المتأثر",exposure:"التعرّض",internet:"🌐 مكشوف للإنترنت",internal:"🏠 داخلي فقط",
+criticality:"أهمية الأصل (1–5)",cvssOpt:"CVSS (اختياري 0–10)",addBtn:"➕ إضافة",
+enrichBtn:"⚡ إثراء حي: KEV + EPSS",allP:"كل الأولويات",allS:"كل الحالات",searchPh:"بحث CVE / أصل / مورّد…",
+stOpen:"مفتوحة",stMit:"مخفَّفة",stPatch:"مُصلَحة",stAcc:"مقبولة المخاطر",
+catalogT:"كتالوج CISA KEV — الثغرات المستغَلّة فعلياً",catalogHint:"يُجلب الكتالوج الرسمي حياً من CISA (وعند تعذّره من مرآة GitHub الرسمية cisagov)، أو ارفع ملف JSON بنفسك. ابحث بمورّد أو منتج أو CVE وأضف النتائج لقائمة الفرز — الإضافة تفترض «مكشوف للإنترنت + أهمية 3» ويمكنك تعديلهما في جدول الفرز. تاريخ الاستحقاق في KEV التزام للوكالات الفيدرالية الأمريكية ويُعرض كمرجع، لا كالتزام عليك.",
+loadKev:"🛰️ جلب الكتالوج الحي",kevFileBtn:"📁 رفع KEV JSON",catSearchPh:"ابحث: Microsoft / Fortinet / CVE-2024…",
+catAll:"الكل",catRansom:"مرتبطة بفدية",catRecent:"أُضيفت آخر 90 يوماً",catOverdue:"تجاوزت استحقاق CISA",
+cvssT:"حاسبة CVSS 3.1 الأساسية",cvssHint:"حساب رسمي كامل لدرجة CVSS v3.1 الأساسية من المقاييس الثمانية، مع توليد وقراءة متجه CVSS. طبّق الدرجة على أي CVE في قائمتك.",
+baseScore:"الدرجة الأساسية",vector:"متجه CVSS",parseVector:"قراءة المتجه",copyVector:"نسخ المتجه",
+applyLbl:"تطبيق الدرجة على CVE في قائمتك",applyBtn:"تطبيق",
+cvssNote:"CVSS يقيس شدة الضرر المحتمل فقط — لا يقول إن الثغرة تُستغَل. لذلك تُدمج هنا مع KEV (استغلال مؤكد) وEPSS (احتمال الاستغلال خلال 30 يوماً).",
+reportT:"خطة الإصلاح والتقرير",exportCsv:"⬇️ تصدير CSV",exportJson:"⬇️ تصدير JSON",copyPlan:"📋 نسخ خطة الإصلاح",clearAll:"🗑️ مسح كل البيانات",
+howT:"طريقة الاستخدام",logT:"سجل الأحداث",
+foot:"مشروع دفاعي تحليلي حقيقي يعمل في متصفحك: بيانات أصولك لا تغادر جهازك؛ ما يخرج فقط هو معرفات CVE لجلب EPSS وطلب كتالوج KEV العام، وسؤال عام ترسله بنفسك لصابونة.",
+sabName:"صابونة AI",sabSub:"اسألني عن ثغراتك أو المشروع",send:"إرسال",sabPh:"اكتب سؤالك…",
+kTracked:"ثغرات متتبَّعة",kKev:"في KEV (مستغَلّة فعلياً)",kRansom:"مرتبطة بفدية",kP1:"أولوية P1 عاجلة",kOver:"تجاوزت SLA",kEpss:"متوسط EPSS",kScore:"متوسط درجة الأولوية",kCatalog:"حجم كتالوج KEV",
+noData:"لا بيانات بعد",emptyT:"قائمتك فارغة — الصق معرفات CVE أعلاه أو ابحث في كتالوج KEV الحي وأضف منه. لا توجد بيانات تجريبية هنا؛ كل ما يظهر من إدخالك أو من المصادر الحية.",
+emptyCat:"لم يُجلب الكتالوج بعد — اضغط «جلب الكتالوج الحي».",noResults:"لا نتائج مطابقة.",
+colCve:"الثغرة / الأصل",colPrio:"الأولوية والدرجة",colSignals:"الإشارات",colDue:"الاستحقاق",colStatus:"الحالة",colAct:"إجراء",
+kevYes:"KEV مستغَلّة",kevNo:"ليست في KEV",kevUnknown:"KEV غير مفحوص",ransom:"فدية",epssLbl:"EPSS",cvssLbl:"CVSS",unknown:"غير معروف",
+provisional:"درجة مؤقتة (إشارات ناقصة)",slaIn:"SLA خلال",days:"يوم",overBy:"متأخرة",dueCisa:"استحقاق CISA",
+del:"حذف",details:"التفاصيل",requiredAction:"إجراء CISA المطلوب",addedKev:"أُضيفت لـKEV",vendor:"المورّد / المنتج",cwes:"نقاط الضعف CWE",
+syncNever:"لم تُجرَ مزامنة بعد",syncOk:"آخر مزامنة",syncing:"جارٍ الجلب…",catalogLoaded:"حُمّل الكتالوج",entries:"إدخالاً",
+errKev:"تعذّر جلب كتالوج KEV من CISA والمرآة — تحقق من اتصالك أو ارفع ملف KEV JSON بنفسك. لم تُزيَّف أي بيانات.",
+errEpss:"تعذّر جلب EPSS لبعض الثغرات من FIRST — بقيت درجاتها مؤقتة بلا EPSS.",
+addedN:"أُضيفت",mergedN:"دُمجت مكررة",invalidN:"سطر بلا CVE صالح",noneFound:"لم أجد أي معرف CVE صالح في الإدخال.",
+badCve:"صيغة CVE غير صالحة — مثال: CVE-2024-3400",badCvss:"CVSS يجب أن يكون بين 0 و10",
+enriched:"اكتمل الإثراء الحي",kevHits:"مطابقة KEV",epssGot:"درجة EPSS",
+confirmClear:"مسح كل الثغرات والسجل من هذا المتصفح؟",cleared:"مُسحت كل البيانات.",copied:"نُسخ إلى الحافظة.",copyFail:"تعذّر النسخ من المتصفح.",
+appliedCvss:"طُبّقت درجة CVSS على",notInList:"هذا CVE ليس في قائمتك — أضفه أولاً من تبويب الفرز.",
+vectorBad:"متجه CVSS غير صالح.",fileBig:"الملف كبير جداً (الحد 8MB) — لم يتغير شيء.",fileBad:"ملف غير صالح — لم يتغير شيء.",
+planEmpty:"لا خطة بعد — أضف ثغرات وأثرِها حياً لتتولد خطة إصلاح مرتبة هنا.",
+planT:"خطة الإصلاح مرتبة بالأولوية",fixWithin:"أصلح خلال",ofSla:"من SLA",
+sevNone:"لا شيء",sevLow:"منخفضة",sevMed:"متوسطة",sevHigh:"عالية",sevCrit:"حرجة",
+thinking:"صابونة تفكر",unavail:"عذراً، خدمة صابونة العامة غير متاحة حالياً. أسئلة المشروع وثغراتك أجيب عنها محلياً فوراً — جرّب الأسئلة المقترحة.",
+greet:"أهلاً! أنا صابونة AI. اسألني عن ثغراتك الحالية (الأخطر، المتأخرة، معنى KEV وEPSS) أو كيف تستخدم المشروع.",
+logInit:"بدأ المشروع",logImport:"استيراد",logAdd:"إضافة",logEnrich:"إثراء حي",logKev:"جلب كتالوج KEV",logStatus:"تغيير حالة",logDel:"حذف",logExport:"تصدير",logCvss:"تطبيق CVSS",
+howSteps:["١) الصق معرفات CVE من ماسحك أو تقريرك في تبويب الفرز (أو ارفع CSV)، وحدّد الأصل والتعرّض والأهمية لكل ثغرة.","٢) اضغط «إثراء حي: KEV + EPSS» — تُطابَق ثغراتك مع كتالوج CISA للثغرات المستغَلّة فعلياً وتُجلب احتمالات EPSS من FIRST.","٣) رتّب عملك بالأولوية: P1 خلال 3 أيام، P2 خلال 14، P3 خلال 30، P4 خلال 90 — والدرجة ومكوناتها ظاهرة لكل ثغرة.","٤) ابحث في تبويب كتالوج KEV عن مورّدين ومنتجات تستخدمها وأضف ما يخصك قبل أن يصلك تقرير ماسح.","٥) احسب CVSS 3.1 بدقة من تبويبه وطبّقه على ثغراتك، ثم صدّر خطة الإصلاح CSV/JSON أو انسخها لفريقك.","ملاحظة صدق: غياب CVE عن KEV لا يعني أنها آمنة — KEV قائمة محافظة للاستغلال المؤكد فقط. وEPSS احتمال لا يقين."],
+matching:"مطابقة",showingFirst:"تُعرض أول",narrowSearch:"ضيّق البحث لرؤية البقية",showMore:"عرض المزيد",rowsShown:"صف معروض من",clearFilters:"مسح الفلاتر",
+confirmDel:"حذف هذه الثغرة نهائياً؟",alreadyIn:"موجودة أصلاً في قائمتك — لم تُضاعف",saveFail:"تعذّر الحفظ في المتصفح (مساحة ممتلئة أو وضع خاص) — بياناتك قد لا تبقى بعد إعادة التحميل!",
+importCap:"بلغت سقف 10000 ثغرة — لم يُستورد الباقي",warnN:"قيمة فاسدة صُحّحت/تُجاهلت — راجع إدخالك",
+epssMissing:"بلا EPSS عند FIRST",kevFailShort:"فشل جلب KEV",epssFailShort:"فشل جلب EPSS",partialSync:"مزامنة جزئية",
+closedLbl:"مغلقة/معالَجة",breakdown:"تفكيك الدرجة",exportEmpty:"لا بيانات للتصدير بعد — أضف ثغرات أولاً",
+addToTriage:"إضافة للفرز",closeSab:"إغلاق صابونة AI",openSab:"فتح مساعد صابونة AI",others:"أخرى",epssOf:"من",
+staleCatalog:"كتالوج محفوظ من مزامنة سابقة — أعد جلبه للبحث الحي",remaining:"المتبقي",planOverdue:"متأخرة عن SLA",
+prioFilter:"فلتر الأولوية",statusFilter:"فلتر الحالة",searchLbl:"بحث في الثغرات",catSearchLbl:"بحث في الكتالوج",catFilterLbl:"فلتر الكتالوج",dashLbl:"لوحة التحكم",
+chips:["ما أخطر ثغرة عندي؟","ما المتأخر عن SLA؟","ما الفرق بين KEV وEPSS وCVSS؟","كيف تُحسب الدرجة؟","لخّص لوحة التحكم","كيف أستخدم المشروع؟"]},
+en:{dir:"ltr",langBtn:"العربية",title:"Vulnerability Prioritization Studio — KEV + EPSS + CVSS",
+subtitle:"Patch in the order attackers actually exploit, not by severity alone: the live CISA KEV catalog of known-exploited flaws, FIRST EPSS exploitation probability, and CVSS 3.1 severity, combined with your asset exposure and criticality — every score transparent, computed in your browser.",
+credit:"Programmer Mortada | المبرمج مرتضى",print:"🖨️ Print",
+dash:"Live dashboard",dashHint:"Indicators computed in real time from your tracked vulnerabilities and the KEV catalog sync state. No decorative numbers: everything here comes from your actual data. P1 and overdue KPIs count open items only; other indicators and charts cover all statuses.",
+chPriority:"Distribution by priority",chEpss:"EPSS exploitation-probability distribution",chVendors:"Top vendors in your list (from KEV)",chYears:"KEV entries in your list by CVE year",
+tabTriage:"🎯 Triage",tabCatalog:"🛰️ Live KEV catalog",tabCvss:"🧮 CVSS 3.1 calculator",tabReport:"📋 Remediation plan & report",
+triageT:"Triage & patch ordering",triageHint:"Paste CVE IDs from your scanner or report, then hit “Live enrich” to match them against the CISA KEV catalog and fetch EPSS from FIRST. Transparent score: KEV 35 + ransomware 10 + EPSS up to 30 + CVSS up to 15 + exposure up to 6 + criticality up to 4 = 100, with the breakdown in each row's details. Internet-facing KEV is always P1 and any KEV at least P2. SLA windows are this project's policy (3/14/30/90), counted from the day you add a vulnerability here, not the scanner discovery date.",
+importLbl:"Paste text or CSV containing CVE IDs",importBtn:"Import",uploadBtn:"📁 Upload file",
+importFmt:"Supported: any text containing CVE-YYYY-NNNN, or CSV with columns cve,asset,exposure,criticality,cvss (exposure: internet/internal). Duplicates of the same CVE+asset are merged, never doubled.",
+oneCve:"Or add one vulnerability (CVE)",asset:"Affected asset",exposure:"Exposure",internet:"🌐 Internet-facing",internal:"🏠 Internal only",
+criticality:"Asset criticality (1–5)",cvssOpt:"CVSS (optional 0–10)",addBtn:"➕ Add",
+enrichBtn:"⚡ Live enrich: KEV + EPSS",allP:"All priorities",allS:"All statuses",searchPh:"Search CVE / asset / vendor…",
+stOpen:"Open",stMit:"Mitigated",stPatch:"Patched",stAcc:"Risk accepted",
+catalogT:"CISA KEV catalog — known exploited vulnerabilities",catalogHint:"The official catalog is fetched live from CISA (falling back to the official cisagov GitHub mirror), or upload the JSON yourself. Search by vendor, product or CVE and add matches to your triage list — additions default to internet-facing + criticality 3, editable in the triage table. KEV due dates bind US federal agencies and are shown as a reference, not an obligation on you.",
+loadKev:"🛰️ Fetch live catalog",kevFileBtn:"📁 Upload KEV JSON",catSearchPh:"Search: Microsoft / Fortinet / CVE-2024…",
+catAll:"All",catRansom:"Ransomware-linked",catRecent:"Added in last 90 days",catOverdue:"Past CISA due date",
+cvssT:"CVSS 3.1 base-score calculator",cvssHint:"Full official CVSS v3.1 base-score computation from the eight metrics, with vector generation and parsing. Apply the score to any CVE in your list.",
+baseScore:"Base score",vector:"CVSS vector",parseVector:"Parse vector",copyVector:"Copy vector",
+applyLbl:"Apply score to a CVE in your list",applyBtn:"Apply",
+cvssNote:"CVSS measures potential damage severity only — it never says a flaw is being exploited. That is why it is combined here with KEV (confirmed exploitation) and EPSS (30-day exploitation probability).",
+reportT:"Remediation plan & report",exportCsv:"⬇️ Export CSV",exportJson:"⬇️ Export JSON",copyPlan:"📋 Copy remediation plan",clearAll:"🗑️ Clear all data",
+howT:"How to use",logT:"Event log",
+foot:"A real defensive-analytics project running in your browser: your asset data never leaves your device; only CVE IDs go out to fetch EPSS, plus the public KEV catalog request and any general question you send to Sabouna yourself.",
+sabName:"Sabouna AI",sabSub:"Ask me about your vulnerabilities or the project",send:"Send",sabPh:"Type your question…",
+kTracked:"Tracked vulnerabilities",kKev:"In KEV (actually exploited)",kRansom:"Ransomware-linked",kP1:"Urgent P1",kOver:"Past SLA",kEpss:"Average EPSS",kScore:"Average priority score",kCatalog:"KEV catalog size",
+noData:"No data yet",emptyT:"Your list is empty — paste CVE IDs above or search the live KEV catalog and add from it. There is no demo data here; everything shown comes from your input or the live sources.",
+emptyCat:"Catalog not fetched yet — press “Fetch live catalog”.",noResults:"No matching results.",
+colCve:"Vulnerability / asset",colPrio:"Priority & score",colSignals:"Signals",colDue:"Due",colStatus:"Status",colAct:"Action",
+kevYes:"KEV exploited",kevNo:"Not in KEV",kevUnknown:"KEV unchecked",ransom:"Ransomware",epssLbl:"EPSS",cvssLbl:"CVSS",unknown:"unknown",
+provisional:"provisional score (missing signals)",slaIn:"SLA within",days:"days",overBy:"overdue by",dueCisa:"CISA due",
+del:"Delete",details:"Details",requiredAction:"CISA required action",addedKev:"Added to KEV",vendor:"Vendor / product",cwes:"Weaknesses (CWE)",
+syncNever:"No sync yet",syncOk:"Last sync",syncing:"Fetching…",catalogLoaded:"Catalog loaded",entries:"entries",
+errKev:"Could not fetch the KEV catalog from CISA or the mirror — check your connection or upload the KEV JSON yourself. No data was faked.",
+errEpss:"EPSS could not be fetched for some CVEs from FIRST — their scores stay provisional without EPSS.",
+addedN:"added",mergedN:"duplicates merged",invalidN:"lines without a valid CVE",noneFound:"No valid CVE ID found in the input.",
+badCve:"Invalid CVE format — example: CVE-2024-3400",badCvss:"CVSS must be between 0 and 10",
+enriched:"Live enrichment complete",kevHits:"KEV matches",epssGot:"EPSS scores",
+confirmClear:"Clear all vulnerabilities and the log from this browser?",cleared:"All data cleared.",copied:"Copied to clipboard.",copyFail:"Copy failed in this browser.",
+appliedCvss:"CVSS applied to",notInList:"That CVE is not in your list — add it first from the Triage tab.",
+vectorBad:"Invalid CVSS vector.",fileBig:"File too large (8MB limit) — nothing changed.",fileBad:"Invalid file — nothing changed.",
+planEmpty:"No plan yet — add vulnerabilities and enrich them live to generate a ranked remediation plan here.",
+planT:"Remediation plan ranked by priority",fixWithin:"Fix within",ofSla:"SLA",
+sevNone:"None",sevLow:"Low",sevMed:"Medium",sevHigh:"High",sevCrit:"Critical",
+thinking:"Sabouna is thinking",unavail:"Sorry, Sabouna's general service is currently unavailable. Project and vulnerability questions are answered locally right away — try the suggested questions.",
+greet:"Hi! I'm Sabouna AI. Ask me about your current vulnerabilities (most dangerous, overdue, what KEV/EPSS mean) or how to use this project.",
+logInit:"Project started",logImport:"Import",logAdd:"Add",logEnrich:"Live enrich",logKev:"KEV catalog fetch",logStatus:"Status change",logDel:"Delete",logExport:"Export",logCvss:"CVSS applied",
+howSteps:["1) Paste CVE IDs from your scanner or report in the Triage tab (or upload CSV), setting asset, exposure and criticality per vulnerability.","2) Press “Live enrich: KEV + EPSS” — your CVEs are matched against CISA's known-exploited catalog and EPSS probabilities are fetched from FIRST.","3) Work the priority order: P1 within 3 days, P2 within 14, P3 within 30, P4 within 90 — with the score and its components visible per vulnerability.","4) Search the KEV catalog tab for vendors and products you run and add what affects you before a scanner report reaches you.","5) Compute exact CVSS 3.1 in its tab and apply it to your CVEs, then export the remediation plan as CSV/JSON or copy it for your team.","Honesty note: absence from KEV does not mean safe — KEV is a conservative confirmed-exploitation list. EPSS is a probability, not a certainty."],
+matching:"matching",showingFirst:"Showing first",narrowSearch:"narrow the search to see the rest",showMore:"Show more",rowsShown:"rows shown of",clearFilters:"Clear filters",
+confirmDel:"Delete this vulnerability permanently?",alreadyIn:"Already in your list — not duplicated",saveFail:"Could not save in the browser (storage full or private mode) — your data may not survive a reload!",
+importCap:"Reached the 10,000 vulnerability cap — the rest was not imported",warnN:"invalid values corrected/ignored — check your input",
+epssMissing:"without EPSS at FIRST",kevFailShort:"KEV fetch failed",epssFailShort:"EPSS fetch failed",partialSync:"Partial sync",
+closedLbl:"closed/handled",breakdown:"Score breakdown",exportEmpty:"Nothing to export yet — add vulnerabilities first",
+addToTriage:"Add to triage",closeSab:"Close Sabouna AI",openSab:"Open Sabouna AI assistant",others:"others",epssOf:"of",
+staleCatalog:"Catalog from a previous sync — refetch for live search",remaining:"remaining",planOverdue:"past SLA",
+prioFilter:"Priority filter",statusFilter:"Status filter",searchLbl:"Search vulnerabilities",catSearchLbl:"Search catalog",catFilterLbl:"Catalog filter",dashLbl:"Dashboard",
+chips:["What is my most dangerous vulnerability?","What is overdue past SLA?","KEV vs EPSS vs CVSS?","How is the score computed?","Summarize my dashboard","How do I use this project?"]}};
+/*PURE-START*/
+const CVE_RE=/(?<![A-Za-z0-9])CVE-\d{4}-\d{4,}(?![0-9A-Za-z])/gi;
+function normCve(s){const m=String(s||"").trim().toUpperCase().match(/^CVE-\d{4}-\d{4,}$/);return m?m[0]:null}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function clamp(v,a,b){return Math.min(b,Math.max(a,v))}
+function splitCsvLine(line,sep){
+  const cells=[];let cur="",q=false;
+  for(let i=0;i<line.length;i++){const c=line[i];
+    if(q){if(c==='"'){if(line[i+1]==='"'){cur+='"';i++}else q=false}else cur+=c}
+    else if(c==='"'&&cur.trim()===""){q=true;cur=""}
+    else if(c===sep){cells.push(cur.trim());cur=""}
+    else cur+=c;
+  }
+  cells.push(cur.trim());return cells;
+}
+function normExposure(v){
+  const s=String(v||"").trim().toLowerCase();
+  if(!s)return{value:"internet",warn:false};
+  if(["internal","intranet","private","داخلي","داخلية"].includes(s))return{value:"internal",warn:false};
+  if(["internet","internet-facing","internet facing","external","public","مكشوف","مكشوف للإنترنت"].includes(s))return{value:"internet",warn:false};
+  return{value:"internet",warn:true};
+}
+function parseImport(text){
+  const raw=String(text||"").trim();
+  const out=[];let invalid=0,warnings=0;
+  if(!raw)return{items:out,invalid,warnings};
+  /* JSON: array or {items|vulnerabilities:[...]} */
+  if(raw.startsWith("{")||raw.startsWith("[")){
+    try{
+      const data=JSON.parse(raw);
+      const arr=Array.isArray(data)?data:(data.items||data.vulnerabilities||null);
+      if(Array.isArray(arr)){
+        for(const r of arr){
+          if(!r||typeof r!=="object"){invalid++;continue}
+          const cve=normCve(r.cve||r.cveID||r.cve_id||r.id||"");
+          if(!cve){invalid++;continue}
+          const ex=r.exposure===undefined||r.exposure===""?{value:null,warn:false}:normExposure(r.exposure);if(ex.warn)warnings++;
+          const crit=parseInt(r.criticality,10),cv=parseFloat(r.cvss);
+          if(r.criticality!==undefined&&r.criticality!==""&&(isNaN(crit)||crit<1||crit>5||Number(r.criticality)!==crit))warnings++;
+          if(r.cvss!==undefined&&r.cvss!==""&&r.cvss!==null&&(isNaN(cv)||cv<0||cv>10))warnings++;
+          out.push({cve,asset:String(r.asset||r.host||""),exposure:ex.value,
+            criticality:(r.criticality===undefined||r.criticality===""||isNaN(crit))?null:clamp(crit,1,5),cvss:isNaN(cv)?null:clamp(cv,0,10)});
+        }
+        return{items:out,invalid,warnings};
+      }
+    }catch(e){/* fall through to text scan */}
+  }
+  const lines=raw.split(/\r\n|\r|\n/);
+  const firstIdx=lines.findIndex(l=>l.trim());
+  const first=firstIdx>=0?lines[firstIdx]:"";
+  const sep=first.includes(";")&&!first.includes(",")?";":",";
+  const headCells=splitCsvLine(first,sep).map(c=>c.toLowerCase().replace(/^"|"$/g,""));
+  const aliases={cve:["cve","cve_id","cveid","id","vulnerability"],asset:["asset","host","hostname","device"],
+    exposure:["exposure","facing"],criticality:["criticality","importance"],cvss:["cvss","cvss_score","score"]};
+  const colIdx={};let isCsv=false;
+  for(const k in aliases){colIdx[k]=headCells.findIndex(c=>aliases[k].includes(c));if(k==="cve"&&colIdx[k]>=0)isCsv=true}
+  if(isCsv&&(first.includes(",")||first.includes(";"))){
+    for(let i=firstIdx+1;i<lines.length;i++){
+      const line=lines[i];if(!line.trim())continue;
+      const cells=splitCsvLine(line,sep);
+      const cve=normCve((cells[colIdx.cve]||"").replace(/^'|'$/g,""));
+      if(!cve){invalid++;continue}
+      const exRaw=colIdx.exposure>=0?cells[colIdx.exposure]:"";
+      const ex=exRaw===""?{value:null,warn:false}:normExposure(exRaw);if(ex.warn)warnings++;
+      const critRaw=colIdx.criticality>=0?cells[colIdx.criticality]:"";
+      const cvRaw=colIdx.cvss>=0?String(cells[colIdx.cvss]||"").replace(",","."):"";
+      const crit=parseInt(critRaw,10),cv=parseFloat(cvRaw);
+      if(critRaw!==""&&(isNaN(crit)||crit<1||crit>5||String(crit)!==String(critRaw).trim()))warnings++;
+      if(cvRaw!==""&&(isNaN(cv)||cv<0||cv>10))warnings++;
+      out.push({cve,asset:colIdx.asset>=0?(cells[colIdx.asset]||""):"",exposure:ex.value,
+        criticality:(critRaw===""||isNaN(crit))?null:clamp(crit,1,5),cvss:isNaN(cv)?null:clamp(cv,0,10)});
+    }
+    return{items:out,invalid,warnings};
+  }
+  for(const line of lines){
+    if(/^(cve|cve_id|cveid)$/i.test(line.trim()))continue;
+    const ms=line.match(/(?<![A-Za-z0-9])CVE-\d{4}-\d{4,}(?![0-9A-Za-z])/gi);
+    if(!ms){if(line.trim())invalid++;continue}
+    /* "CVE-2024-3400, fw-01" or "CVE-2024-3400 fw-01": capture a trailing asset token */
+    for(const m of ms){
+      const rest=line.slice(line.toUpperCase().indexOf(m.toUpperCase())+m.length);
+      const am=rest.match(/^\s*[,;|]\s*(?!CVE-\d{4}-)([^\s,;|]+)/i);
+      out.push({cve:m.toUpperCase(),asset:am?am[1]:"",exposure:null,criticality:null,cvss:null});
+    }
+  }
+  return{items:out,invalid,warnings};
+}
+function scoreItem(it){
+  let s=0;const parts={};
+  parts.kev=it.kev?35:0;s+=parts.kev;
+  parts.ransom=it.kev&&it.kev.knownRansomwareCampaignUse==="Known"?10:0;s+=parts.ransom;
+  parts.epss=(typeof it.epss==="number"&&isFinite(it.epss))?Math.round(clamp(it.epss,0,1)*30*10)/10:0;s+=parts.epss;
+  parts.cvss=(typeof it.cvss==="number"&&isFinite(it.cvss))?Math.round(clamp(it.cvss,0,10)*1.5*10)/10:0;s+=parts.cvss;
+  parts.exposure=it.exposure==="internet"?6:2;s+=parts.exposure;
+  parts.criticality=clamp((it.criticality||3)-1,0,4);s+=parts.criticality;
+  s=Math.round(clamp(s,0,100)*10)/10;
+  const provisional=!(it.kevChecked)||typeof it.epss!=="number"||typeof it.cvss!=="number";
+  let p;
+  if(s>=70||(it.kev&&it.exposure==="internet"))p="P1";
+  else if(s>=50||it.kev)p="P2";
+  else if(s>=30)p="P3";
+  else p="P4";
+  return{score:s,priority:p,parts,provisional};
+}
+const SLA={P1:3,P2:14,P3:30,P4:90};
+function slaDue(it,now){
+  const p=scoreItem(it).priority;
+  const nowMs=now||Date.now();
+  let base=new Date(it.addedAt).getTime();
+  if(!isFinite(base))base=nowMs;
+  const dueMs=base+SLA[p]*864e5;
+  const d=new Date(dueMs);
+  const dueLocal=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  const daysLeft=Math.max(0,Math.ceil((dueMs-nowMs)/864e5));
+  const overdue=nowMs>dueMs&&it.status==="open";
+  const daysOver=overdue?Math.max(1,Math.ceil((nowMs-dueMs)/864e5)):0;
+  return{priority:p,due:dueLocal,daysLeft,overdue,daysOver};
+}
+/* CVSS v3.1 base score — official FIRST formula */
+const CVSS_W={AV:{N:.85,A:.62,L:.55,P:.2},AC:{L:.77,H:.44},UI:{N:.85,R:.62},
+ PR_U:{N:.85,L:.62,H:.27},PR_C:{N:.85,L:.68,H:.5},C:{N:0,L:.22,H:.56},I:{N:0,L:.22,H:.56},A:{N:0,L:.22,H:.56}};
+function roundUp1(v){const i=Math.round(v*100000);if(i%10000===0)return i/100000;return (Math.floor(i/10000)+1)/10}
+function cvss31(m){
+  const scope=m.S;
+  const pr=(scope==="C"?CVSS_W.PR_C:CVSS_W.PR_U)[m.PR];
+  const iscBase=1-((1-CVSS_W.C[m.C])*(1-CVSS_W.I[m.I])*(1-CVSS_W.A[m.A]));
+  let isc,impact;
+  if(scope==="U"){isc=iscBase;impact=6.42*isc}
+  else{isc=7.52*(iscBase-0.029)-3.25*Math.pow(iscBase-0.02,15);impact=isc}
+  const exploit=8.22*CVSS_W.AV[m.AV]*CVSS_W.AC[m.AC]*pr*CVSS_W.UI[m.UI];
+  if(impact<=0)return 0;
+  if(scope==="U")return roundUp1(Math.min(impact+exploit,10));
+  return roundUp1(Math.min(1.08*(impact+exploit),10));
+}
+function cvssVector(m){return "CVSS:3.1/AV:"+m.AV+"/AC:"+m.AC+"/PR:"+m.PR+"/UI:"+m.UI+"/S:"+m.S+"/C:"+m.C+"/I:"+m.I+"/A:"+m.A}
+function parseCvssVector(v){
+  let s=String(v||"").trim().toUpperCase().replace(/\s*\([0-9.]+\)\s*$/,"");
+  if(/^CVSS:/.test(s)&&!/^CVSS:3\.1\//.test(s))return null;
+  s=s.replace(/^CVSS:3\.1\//,"");
+  const m={};
+  for(const part of s.split("/")){
+    const[k,val]=part.split(":");
+    if(!k||!val||m[k]!==undefined)return null;
+    m[k]=val;
+  }
+  const ok={AV:"NALP",AC:"LH",PR:"NLH",UI:"NR",S:"UC",C:"NLH",I:"NLH",A:"NLH"};
+  if(Object.keys(m).length!==8)return null;
+  for(const k in ok){if(!m[k]||!ok[k].includes(m[k])||m[k].length!==1)return null}
+  return{AV:m.AV,AC:m.AC,PR:m.PR,UI:m.UI,S:m.S,C:m.C,I:m.I,A:m.A};
+}
+function severity(score){return score===0?"sevNone":score<4?"sevLow":score<7?"sevMed":score<9?"sevHigh":"sevCrit"}
+function epssBucket(e){return e<0.01?0:e<0.1?1:e<0.5?2:3}
+/*PURE-END*/
+
+/* ===== state ===== */
+const LS="vulnPrioStudio.v1";
+let lang="ar";try{lang=localStorage.getItem(LS+".lang")||"ar"}catch(e){}
+if(lang!=="ar"&&lang!=="en")lang="ar";
+let items=[],log=[],kevCatalog=null,kevByCve=new Map(),lastSync=null,kevMeta=null,busy=false,tableLimit=200;
+try{const s=JSON.parse(localStorage.getItem(LS)||"{}");
+  items=(Array.isArray(s.items)?s.items:[]).filter(i=>i&&typeof i==="object"&&normCve(i.cve)).map(i=>({
+    id:String(i.id||Math.random().toString(36).slice(2)),cve:normCve(i.cve),asset:String(i.asset||""),
+    exposure:i.exposure==="internal"?"internal":"internet",
+    criticality:clamp(parseInt(i.criticality,10)||3,1,5),
+    cvss:(typeof i.cvss==="number"&&isFinite(i.cvss))?clamp(i.cvss,0,10):null,
+    epss:(typeof i.epss==="number"&&isFinite(i.epss))?clamp(i.epss,0,1):null,
+    percentile:(typeof i.percentile==="number"&&isFinite(i.percentile))?clamp(i.percentile,0,1):null,
+    epssDate:i.epssDate||null,
+    kev:(i.kev&&typeof i.kev==="object"&&i.kev.cveID)?{...i.kev,cwes:Array.isArray(i.kev.cwes)?i.kev.cwes:[]}:null,
+    kevChecked:!!i.kevChecked,
+    status:["open","mitigated","patched","accepted"].includes(i.status)?i.status:"open",
+    addedAt:isFinite(new Date(i.addedAt).getTime())?i.addedAt:new Date().toISOString()}));
+  log=(Array.isArray(s.log)?s.log:[]).filter(e=>e&&typeof e==="object"&&e.at);
+  lastSync=s.lastSync||null;kevMeta=s.kevMeta||null;
+}catch(e){}
+const $=id=>document.getElementById(id);
+const t=k=>I18N[lang][k]||k;
+let saveWarned=false;
+function save(){try{localStorage.setItem(LS,JSON.stringify({items,log:log.slice(0,200),lastSync,kevMeta}))}
+  catch(e){if(!saveWarned){saveWarned=true;setTimeout(()=>toast(t("saveFail")),50)}}}
+function addLog(kind,detail){log.unshift({at:new Date().toISOString(),kind,detail:String(detail||"")});log=log.slice(0,200);save();renderLog()}
+let toastTimer=null;
+function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("on");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("on"),4200)}
+function fmtDate(iso){if(!iso)return"—";const d=new Date(iso);return isNaN(d)?String(iso):d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function sortedItems(){
+  const rank={P1:0,P2:1,P3:2,P4:3};
+  return items.map(i=>({i,s:scoreItem(i),d:slaDue(i)}))
+    .sort((a,b)=>rank[a.s.priority]-rank[b.s.priority]||b.s.score-a.s.score||a.d.due.localeCompare(b.d.due))
+    .map(x=>x.i);
+}
+function stats(){
+  const open=items.filter(i=>i.status==="open");
+  const scored=items.map(i=>({...i,...scoreItem(i),sla:slaDue(i)}));
+  const epssVals=items.filter(i=>typeof i.epss==="number").map(i=>i.epss);
+  return{total:items.length,open:open.length,
+    kev:items.filter(i=>i.kev).length,
+    ransom:items.filter(i=>i.kev&&i.kev.knownRansomwareCampaignUse==="Known").length,
+    p1:scored.filter(i=>i.priority==="P1"&&i.status==="open").length,
+    over:scored.filter(i=>i.sla.overdue).length,
+    avgEpss:epssVals.length?epssVals.reduce((a,b)=>a+b,0)/epssVals.length:null,
+    avgScore:items.length?scored.reduce((a,i)=>a+i.score,0)/items.length:null,
+    scored};
+}
+/* ===== dashboard ===== */
+function renderDashboard(){
+  const st=stats();
+  const kpis=[
+    ["🎯",st.total,t("kTracked"),"var(--acc2)"],
+    ["🔥",st.kev,t("kKev"),"var(--red)"],
+    ["💀",st.ransom,t("kRansom"),"#b266ff"],
+    ["🚨",st.p1,t("kP1"),"var(--red)"],
+    ["⏰",st.over,t("kOver"),"var(--org)"],
+    ["📈",st.avgEpss==null?"—":(st.avgEpss*100).toFixed(1)+"%",t("kEpss")+" ("+items.filter(i=>typeof i.epss==="number").length+" "+t("epssOf")+" "+st.total+")","var(--yel)"],
+    ["⚖️",st.avgScore==null?"—":st.avgScore.toFixed(1),t("kScore"),"var(--acc)"],
+    ["🛰️",kevCatalog?kevCatalog.length.toLocaleString("en-US"):(kevMeta?Number(kevMeta.count).toLocaleString("en-US"):"—"),t("kCatalog")+(!kevCatalog&&kevMeta?" · "+t("staleCatalog").split("—")[0].trim():""),"var(--acc2)"]];
+  $("kpis").innerHTML=kpis.map(k=>`<div class="kpi" style="--kc:${k[3]}"><span class="ic" aria-hidden="true">${k[0]}</span><div class="v">${esc(k[1])}</div><div class="l">${esc(k[2])}</div></div>`).join("");
+  /* donut */
+  const counts={P1:0,P2:0,P3:0,P4:0};st.scored.forEach(i=>counts[i.priority]++);
+  const colors={P1:"#ff4d5e",P2:"#ff9f43",P3:"#ffd166",P4:"#3ddc97"};
+  const total=Math.max(1,items.length);let acc=0;const C=2*Math.PI*52;
+  let circles=`<circle cx="66" cy="66" r="52" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="17"/>`;
+  for(const p of["P1","P2","P3","P4"]){
+    const frac=counts[p]/total;if(!frac)continue;
+    circles+=`<circle cx="66" cy="66" r="52" fill="none" stroke="${colors[p]}" stroke-width="17" stroke-dasharray="${(frac*C).toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-acc*C).toFixed(1)}" transform="rotate(-90 66 66)" style="transition:stroke-dasharray .7s,stroke-dashoffset .7s"><title>${p}: ${counts[p]}</title></circle>`;
+    acc+=frac;
+  }
+  circles+=`<text x="66" y="62" text-anchor="middle" fill="var(--txt)" font-size="24" font-weight="900">${items.length}</text><text x="66" y="82" text-anchor="middle" fill="var(--mut)" font-size="11">${esc(t("kTracked"))}</text>`;
+  $("donut").innerHTML=circles;
+  $("donutLegend").innerHTML=items.length?["P1","P2","P3","P4"].map(p=>`<div><span class="dot" style="background:${colors[p]}"></span>${p} — ${counts[p]} (${(counts[p]/total*100).toFixed(1)}%) · SLA ${SLA[p]} ${esc(t("days"))}</div>`).join(""):`<div>${esc(t("noData"))}</div>`;
+  /* EPSS bars */
+  const buckets=[0,0,0,0];items.forEach(i=>{if(typeof i.epss==="number")buckets[epssBucket(i.epss)]++});
+  const bl=["<1%","1–<10%","10–<50%","≥50%"];const bmax=Math.max(1,...buckets);
+  $("epssBars").innerHTML=buckets.map((b,i)=>`<div class="barRow"><span class="mono">${bl[i]}</span><div class="barTrack"><div class="barFill" data-w="${b/bmax*100}" style="width:0%;background:${["#3ddc97","#ffd166","#ff9f43","#ff4d5e"][i]}"></div></div><b>${b}</b></div>`).join("")+
+    (items.some(i=>typeof i.epss!=="number")?`<div class="mut small">${esc(t("unknown"))} EPSS: ${items.filter(i=>typeof i.epss!=="number").length}</div>`:"");
+  /* vendors */
+  const vend={};items.forEach(i=>{if(i.kev)vend[i.kev.vendorProject]=(vend[i.kev.vendorProject]||0)+1});
+  const topV=Object.entries(vend).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  $("vendorBars").innerHTML=topV.length?topV.map(([v,n])=>`<div class="barRow"><span title="${esc(v)}" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(v)}</span><div class="barTrack"><div class="barFill" data-w="${n/topV[0][1]*100}" style="width:0%"></div></div><b>${n}</b></div>`).join("")+
+    (Object.keys(vend).length>6?`<div class="mut small">+ ${Object.entries(vend).sort((a,b)=>b[1]-a[1]).slice(6).reduce((a,x)=>a+x[1],0)} ${esc(t("others"))}</div>`:"")
+    :`<div class="mut small">${esc(t("noData"))}</div>`;
+  /* years */
+  const yrs={};items.forEach(i=>{if(i.kev){const y=i.cve.slice(4,8);yrs[y]=(yrs[y]||0)+1}});
+  const yList=Object.entries(yrs).sort((a,b)=>a[0].localeCompare(b[0])).slice(-8);
+  const ymax=Math.max(1,...yList.map(y=>y[1]));
+  $("yearBars").innerHTML=yList.length?yList.map(([y,n])=>`<div class="barRow"><span class="mono">${esc(y)}</span><div class="barTrack"><div class="barFill" data-w="${n/ymax*100}" style="width:0%;background:linear-gradient(90deg,#ff9f43,#ff4d5e)"></div></div><b>${n}</b></div>`).join("")+
+    (Object.keys(yrs).length>8?`<div class="mut small">+ ${Object.entries(yrs).sort((a,b)=>a[0].localeCompare(b[0])).slice(0,-8).reduce((a,x)=>a+x[1],0)} ${esc(t("others"))}</div>`:"")
+    :`<div class="mut small">${esc(t("noData"))}</div>`;
+  $("syncState").textContent=lastSync?`${t("syncOk")}: ${fmtDate(lastSync)} ${new Date(lastSync).toLocaleTimeString(lang==="ar"?"ar-EG":"en-US")}`:t("syncNever");
+}
+/* ===== triage table ===== */
+function statusOptions(cur){return["open","mitigated","patched","accepted"].map(s=>`<option value="${s}"${s===cur?" selected":""}>${esc(t({open:"stOpen",mitigated:"stMit",patched:"stPatch",accepted:"stAcc"}[s]))}</option>`).join("")}
+function renderTable(){
+  const fp=$("filterP").value,fs=$("filterS").value,q=$("filterQ").value.trim().toLowerCase();
+  let list=sortedItems().map(i=>({...i,...scoreItem(i),sla:slaDue(i)}));
+  if(fp)list=list.filter(i=>i.priority===fp);
+  if(fs)list=list.filter(i=>i.status===fs);
+  if(q)list=list.filter(i=>(i.cve+" "+(i.asset||"")+" "+(i.kev?i.kev.vendorProject+" "+i.kev.product+" "+i.kev.vulnerabilityName:"")).toLowerCase().includes(q));
+  if(!items.length){$("tableWrap").innerHTML=`<div class="empty">${esc(t("emptyT"))}</div>`;return}
+  if(!list.length){$("tableWrap").innerHTML=`<div class="empty">${esc(t("noResults"))}<br><button class="btn small" id="clearFiltersBtn" type="button">${esc(t("clearFilters"))}</button></div>`;
+    $("clearFiltersBtn").addEventListener("click",()=>{$("filterP").value="";$("filterS").value="";$("filterQ").value="";renderTable()});return}
+  const total=list.length;list=list.slice(0,tableLimit);
+  const rows=list.map(i=>{
+    const col={P1:"#ff4d5e",P2:"#ff9f43",P3:"#ffd166",P4:"#3ddc97"}[i.priority];
+    const kevBadge=i.kev?`<span class="badge b-kev">🔥 ${esc(t("kevYes"))}</span>`:(i.kevChecked?`<span class="badge b-mut">${esc(t("kevNo"))}</span>`:`<span class="badge b-mut">${esc(t("kevUnknown"))}</span>`);
+    const ransom=i.kev&&i.kev.knownRansomwareCampaignUse==="Known"?` <span class="badge b-ransom">💀 ${esc(t("ransom"))}</span>`:"";
+    const due=i.status!=="open"?`<span class="mut">${esc(t("closedLbl"))}</span><br><span class="mut small">${esc(i.sla.due)}</span>`
+      :i.sla.overdue?`<span class="over">⏰ ${esc(t("overBy"))} ${i.sla.daysOver} ${esc(t("days"))}</span><br><span class="mut small">${esc(i.sla.due)}</span>`
+      :`<span>${esc(t("slaIn"))} ${Math.max(0,i.sla.daysLeft)} ${esc(t("days"))}</span><br><span class="mut small">${esc(i.sla.due)}</span>`;
+    const cisaDue=i.kev?`<br><span class="mut small">${esc(t("dueCisa"))}: ${esc(i.kev.dueDate||"—")}</span>`:"";
+    const parts=i.parts;
+    const breakdown=`<div class="mut small">${esc(t("breakdown"))}: KEV ${parts.kev} · 💀 ${parts.ransom} · EPSS ${parts.epss} · CVSS ${parts.cvss} · 🌐 ${parts.exposure} · ★ ${parts.criticality}</div>`;
+    const detail=`<details><summary>${esc(t("details"))}</summary>${breakdown}${
+      i.kev?`<p dir="auto"><b>${esc(t("vendor"))}:</b> ${esc(i.kev.vendorProject)} — ${esc(i.kev.product)}<br>
+      <b>${esc(i.kev.vulnerabilityName||"")}</b><br>${esc(i.kev.shortDescription||"")}<br>
+      <b>${esc(t("requiredAction"))}:</b> ${esc(i.kev.requiredAction||"—")}<br>
+      <b>${esc(t("addedKev"))}:</b> ${esc(i.kev.dateAdded||"—")}${i.kev.cwes&&i.kev.cwes.length?`<br><b>${esc(t("cwes"))}:</b> <span class="mono">${esc(i.kev.cwes.join(", "))}</span>`:""}</p>`
+      :`<p class="mut small">${esc(t("kevNo"))} — ${lang==="ar"?"الغياب عن KEV لا يعني الأمان.":"absence from KEV does not mean safe."}</p>`}</details>`;
+    return`<tr>
+      <td><b class="mono">${esc(i.cve)}</b>${i.asset?`<br><span class="mut small">🖥️ ${esc(i.asset)}</span>`:""}
+        <br><select data-exp="${esc(i.id)}" aria-label="${esc(t("exposure"))} ${esc(i.cve)}" style="width:auto;min-height:44px;padding:8px 6px;font-size:12px">
+          <option value="internet"${i.exposure==="internet"?" selected":""}>${esc(t("internet"))}</option>
+          <option value="internal"${i.exposure==="internal"?" selected":""}>${esc(t("internal"))}</option></select>
+        <select data-crit="${esc(i.id)}" aria-label="${esc(t("criticality"))} ${esc(i.cve)}" style="width:auto;min-height:44px;padding:8px 6px;font-size:12px">
+          ${[1,2,3,4,5].map(n=>`<option value="${n}"${i.criticality===n?" selected":""}>★${n}</option>`).join("")}</select>
+        ${detail}</td>
+      <td><span class="badge b-${i.priority}">${i.priority}</span> <b>${i.score}</b>
+        <div class="scoreBar"><div class="scoreFill" data-w="${i.score}" style="width:0%;background:${col}"></div></div>
+        ${i.provisional?`<span class="mut small">${esc(t("provisional"))}</span>`:""}</td>
+      <td>${kevBadge}${ransom}<br><span class="small">${esc(t("epssLbl"))}: <b>${typeof i.epss==="number"?(i.epss*100).toFixed(2)+"%":"—"}</b>${typeof i.percentile==="number"?` <span class="mut">(p${(i.percentile*100).toFixed(0)})</span>`:""}${i.epssDate?` <span class="mut small">${esc(i.epssDate)}</span>`:""}
+        <br>${esc(t("cvssLbl"))}: <b>${typeof i.cvss==="number"?i.cvss.toFixed(1):"—"}</b></span></td>
+      <td>${due}${cisaDue}</td>
+      <td><select data-status="${esc(i.id)}" aria-label="${esc(t("colStatus"))} ${esc(i.cve)}">${statusOptions(i.status)}</select></td>
+      <td><button class="btn small danger" data-del="${esc(i.id)}" type="button" aria-label="${esc(t("del"))} ${esc(i.cve)}">${esc(t("del"))}</button></td></tr>`;
+  }).join("");
+  $("tableWrap").innerHTML=`<div class="mut small" style="margin-bottom:8px">${list.length} ${esc(t("rowsShown"))} ${total}</div>
+    <div class="tblWrap" tabindex="0"><table><thead><tr><th scope="col">${esc(t("colCve"))}</th><th scope="col">${esc(t("colPrio"))}</th><th scope="col">${esc(t("colSignals"))}</th><th scope="col">${esc(t("colDue"))}</th><th scope="col">${esc(t("colStatus"))}</th><th scope="col">${esc(t("colAct"))}</th></tr></thead><tbody>${rows}</tbody></table></div>
+    ${total>list.length?`<div class="row" style="margin-top:10px"><button class="btn" id="showMoreBtn" type="button">${esc(t("showMore"))} (${total-list.length})</button></div>`:""}`;
+  const sm=$("showMoreBtn");if(sm)sm.addEventListener("click",()=>{tableLimit+=200;renderTable();animateBars()});
+  $("tableWrap").querySelectorAll("[data-status]").forEach(sel=>sel.addEventListener("change",()=>{
+    const it=items.find(x=>x.id===sel.dataset.status);if(!it)return;
+    it.status=sel.value;save();addLog("logStatus",it.cve+" → "+t({open:"stOpen",mitigated:"stMit",patched:"stPatch",accepted:"stAcc"}[sel.value]));renderAll();
+  }));
+  $("tableWrap").querySelectorAll("[data-exp]").forEach(sel=>sel.addEventListener("change",()=>{
+    const it=items.find(x=>x.id===sel.dataset.exp);if(!it)return;it.exposure=sel.value;save();renderAll();
+  }));
+  $("tableWrap").querySelectorAll("[data-crit]").forEach(sel=>sel.addEventListener("change",()=>{
+    const it=items.find(x=>x.id===sel.dataset.crit);if(!it)return;it.criticality=parseInt(sel.value,10);save();renderAll();
+  }));
+  $("tableWrap").querySelectorAll("[data-del]").forEach(btn=>btn.addEventListener("click",()=>{
+    const it=items.find(x=>x.id===btn.dataset.del);if(!it)return;
+    if(!confirm(t("confirmDel")+" "+it.cve))return;
+    items=items.filter(x=>x.id!==it.id);save();addLog("logDel",it.cve);renderAll();
+  }));
+}
+/* ===== catalog ===== */
+function renderCatalog(){
+  if(!kevCatalog){$("kevState").textContent=kevMeta?t("staleCatalog"):"";$("catWrap").innerHTML=`<div class="empty">${esc(t("emptyCat"))}</div>`;return}
+  const q=$("catQ").value.trim().toLowerCase(),f=$("catFilter").value;
+  const now=Date.now();
+  const today=new Date();const todayStr=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");
+  let list=kevCatalog.filter(v=>{
+    if(f==="ransom"&&v.knownRansomwareCampaignUse!=="Known")return false;
+    if(f==="recent"){const d=new Date(v.dateAdded).getTime();if(!isFinite(d)||d>now||now-d>90*864e5)return false}
+    if(f==="overdue"&&!(String(v.dueDate||"")<todayStr))return false;
+    if(q&&!(v.cveID+" "+v.vendorProject+" "+v.product+" "+v.vulnerabilityName).toLowerCase().includes(q))return false;
+    return true;
+  }).sort((a,b)=>String(b.dateAdded).localeCompare(String(a.dateAdded)));
+  const shown=list.slice(0,60);
+  $("kevState").textContent=`${t("catalogLoaded")}: ${kevCatalog.length.toLocaleString("en-US")} ${t("entries")} · ${list.length} ${t("matching")}`;
+  if(!shown.length){$("catWrap").innerHTML=`<div class="empty">${esc(t("noResults"))}</div>`;return}
+  $("catWrap").innerHTML=`<div class="tblWrap"><table><thead><tr><th>CVE</th><th>${esc(t("vendor"))}</th><th>${esc(t("addedKev"))}</th><th>${esc(t("dueCisa"))}</th><th>${esc(t("colAct"))}</th></tr></thead><tbody>${
+    shown.map(v=>`<tr><td><b class="mono">${esc(v.cveID)}</b>${v.knownRansomwareCampaignUse==="Known"?` <span class="badge b-ransom">💀 ${esc(t("ransom"))}</span>`:""}<br><span class="mut small">${esc(v.vulnerabilityName||"")}</span></td>
+      <td>${esc(v.vendorProject)}<br><span class="mut small">${esc(v.product)}</span></td>
+      <td>${esc(v.dateAdded||"—")}</td><td>${esc(v.dueDate||"—")}</td>
+      <td><button class="btn small" data-addkev="${esc(v.cveID)}" type="button" aria-label="${esc(t("addToTriage"))} ${esc(v.cveID)}">➕ ${esc(t("addToTriage"))}</button></td></tr>`).join("")
+  }</tbody></table></div>${list.length>60?`<p class="mut small">${esc(t("showingFirst"))} 60 ${esc(t("epssOf"))} ${list.length} — ${esc(t("narrowSearch"))}</p>`:""}`;
+  $("catWrap").querySelectorAll("[data-addkev]").forEach(b=>b.addEventListener("click",()=>{
+    addItems([{cve:b.dataset.addkev,asset:"",exposure:"internet",criticality:3,cvss:null}],true);
+  }));
+}
+/* ===== report / plan ===== */
+function planText(){
+  const list=sortedItems().filter(i=>i.status==="open"||i.status==="mitigated")
+    .map(i=>({...i,...scoreItem(i),sla:slaDue(i)}));
+  if(!list.length)return"";
+  return list.map((i,n)=>{
+    const pastDue=Date.now()>new Date(i.addedAt).getTime()+SLA[i.priority]*864e5;
+    const when=(i.sla.overdue||(i.status==="mitigated"&&pastDue))?`⏰ ${t("planOverdue")}${i.sla.daysOver?" "+i.sla.daysOver+" "+t("days"):""}`
+      :`${t("fixWithin")} ${Math.max(0,i.sla.daysLeft)} ${t("days")} (${t("remaining")})`;
+    const kevTxt=i.kev?"KEV🔥":(i.kevChecked?t("kevNo"):t("kevUnknown"));
+    return `${n+1}. [${i.priority} · ${i.score}${i.provisional?" · "+t("provisional"):""}] ${i.cve}${i.asset?" @ "+i.asset:""}${i.status==="mitigated"?" ("+t("stMit")+")":""} — ${kevTxt} · EPSS ${typeof i.epss==="number"?(i.epss*100).toFixed(2)+"%":"—"} · CVSS ${typeof i.cvss==="number"?i.cvss.toFixed(1):"—"} · ${when} (${i.sla.due})${i.kev?" · "+i.kev.vendorProject+" "+i.kev.product+" · "+t("requiredAction")+": "+(i.kev.requiredAction||"—"):""}`;
+  }).join("\n");
+}
+function renderReport(){
+  const plan=planText();
+  const planLines=plan?plan.split("\n"):[];$("planWrap").innerHTML=plan?`<h3 style="margin:0 0 10px">${esc(t("planT"))}</h3><div class="log" style="max-height:420px;white-space:pre-wrap">${esc(planLines.slice(0,200).join("\n"))}${planLines.length>200?"\n… +"+(planLines.length-200):""}</div>`
+    :`<div class="empty">${esc(t("planEmpty"))}</div>`;
+  $("howWrap").innerHTML=I18N[lang].howSteps.map(s=>`<details><summary>${esc(s.slice(0,60))}…</summary><p>${esc(s)}</p></details>`).join("");
+}
+function renderLog(){
+  $("eventLog").innerHTML=log.length?log.slice(0,60).map(e=>`<div><span class="mono">${esc(fmtDate(e.at))} ${esc(new Date(e.at).toLocaleTimeString(lang==="ar"?"ar-EG":"en-US"))}</span> · <b>${esc(I18N[lang][e.kind]||e.kind)}</b> ${esc(e.detail)}</div>`).join(""):`<div>${esc(t("noData"))}</div>`;
+}
+function animateBars(){
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    document.querySelectorAll("[data-w]").forEach(el=>{el.style.width=el.dataset.w+"%"});
+  }));
+}
+function renderAll(){renderDashboard();renderTable();renderCatalog();renderReport();renderLog();animateBars()}
+
+/* ===== actions ===== */
+function addItems(list,quiet){
+  let added=0,merged=0,capped=0;
+  const index=new Map(items.map(i=>[i.cve+"|"+(i.asset||"").toLowerCase(),i]));
+  for(const raw of list){
+    const cve=normCve(raw.cve);if(!cve)continue;
+    const asset=String(raw.asset||"").trim();
+    const key=cve+"|"+asset.toLowerCase();
+    const exist=index.get(key);
+    if(exist){merged++;
+      if(typeof raw.cvss==="number")exist.cvss=raw.cvss;
+      if(raw.exposure)exist.exposure=raw.exposure==="internal"?"internal":"internet";
+      if(raw.criticality)exist.criticality=clamp(parseInt(raw.criticality,10)||exist.criticality,1,5);
+      continue;
+    }
+    if(items.length>=10000){capped++;continue}
+    const kev=kevByCve.get(cve)||null;
+    const item={id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),
+      cve,asset,exposure:raw.exposure==="internal"?"internal":"internet",
+      criticality:raw.criticality==null?3:clamp(parseInt(raw.criticality,10)||3,1,5),
+      cvss:typeof raw.cvss==="number"?clamp(raw.cvss,0,10):null,
+      epss:null,percentile:null,epssDate:null,kev,kevChecked:!!kevCatalog,
+      status:"open",addedAt:new Date().toISOString()};
+    items.push(item);index.set(key,item);added++;
+  }
+  save();renderAll();
+  if(capped)toast(t("importCap"));
+  else if(!quiet)toast(`${t("addedN")} ${added} · ${t("mergedN")} ${merged}`);
+  else if(added)toast(`${t("addedN")} ${added}: ${list.map(x=>x.cve).join(", ")}`);
+  else if(merged)toast(t("alreadyIn"));
+  return{added,merged,capped};
+}
+function fetchTimeout(url,opts,ms){
+  const ctl=new AbortController();
+  const timer=setTimeout(()=>ctl.abort(),ms||20000);
+  return fetch(url,{...(opts||{}),signal:ctl.signal}).finally(()=>clearTimeout(timer));
+}
+async function fetchJsonTimeout(url,opts,ms){
+  const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),ms||20000);
+  try{const res=await fetch(url,{...(opts||{}),signal:ctl.signal});
+    const data=await res.json().catch(()=>null);
+    return{ok:res.ok,status:res.status,data};
+  }finally{clearTimeout(timer)}
+}
+function sanitizeKev(vulns,minCount){
+  if(!Array.isArray(vulns))return null;
+  const out=[];
+  for(const v of vulns){
+    if(!v||typeof v!=="object"||!normCve(v.cveID))continue;
+    out.push({cveID:normCve(v.cveID),vendorProject:String(v.vendorProject||""),product:String(v.product||""),
+      vulnerabilityName:String(v.vulnerabilityName||""),dateAdded:String(v.dateAdded||""),
+      shortDescription:String(v.shortDescription||""),requiredAction:String(v.requiredAction||""),
+      dueDate:String(v.dueDate||""),knownRansomwareCampaignUse:v.knownRansomwareCampaignUse==="Known"?"Known":"Unknown",
+      cwes:Array.isArray(v.cwes)?v.cwes.map(String):[]});
+  }
+  return out.length>=Math.max(minCount||1,vulns.length*0.9)?out:null;
+}
+async function fetchKev(){
+  const urls=[["CISA","https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"],
+              ["cisagov GitHub mirror","https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json"]];
+  let lastErr=null;
+  for(const[source,u]of urls){
+    try{
+      const res=await fetchJsonTimeout(u,{headers:{Accept:"application/json"}},25000);
+      if(!res.ok)throw new Error("HTTP "+res.status);
+      const data=res.data||{};
+      const vulns=sanitizeKev(Array.isArray(data)?data:data.vulnerabilities,100);
+      if(!vulns||!vulns.length)throw new Error("invalid catalog payload");
+      return{vulns,source};
+    }catch(e){lastErr=e}
+  }
+  throw lastErr||new Error("fetch failed");
+}
+function setCatalog(vulns,source){
+  const clean=sanitizeKev(vulns);
+  if(!clean)throw new Error("invalid catalog");
+  const map=new Map(clean.map(v=>[v.cveID,v]));
+  kevCatalog=clean;kevByCve=map;
+  kevMeta={count:clean.length,at:new Date().toISOString(),source};
+  let hits=0;
+  for(const it of items){it.kev=map.get(it.cve)||null;it.kevChecked=true;if(it.kev)hits++}
+  lastSync=new Date().toISOString();save();
+  addLog("logKev",`${source}: ${clean.length} ${t("entries")}`);
+  renderAll();return hits;
+}
+async function loadKev(){
+  if(busy)return;busy=true;
+  $("loadKevBtn").disabled=true;$("enrichBtn").disabled=true;$("kevState").textContent=t("syncing");
+  try{const{vulns,source}=await fetchKev();setCatalog(vulns,source);toast(`${t("catalogLoaded")} (${source}): ${vulns.length.toLocaleString("en-US")} ${t("entries")}`)}
+  catch(e){renderCatalog();toast(t("errKev"))}
+  finally{busy=false;$("loadKevBtn").disabled=false;$("enrichBtn").disabled=false}
+}
+async function fetchEpss(cves){
+  const out=new Map();let failed=false;
+  for(let i=0;i<cves.length;i+=50){
+    const chunk=cves.slice(i,i+50);
+    try{
+      const res=await fetchJsonTimeout("https://api.first.org/data/v1/epss?cve="+encodeURIComponent(chunk.join(",")),null,20000);
+      if(!res.ok)throw new Error("HTTP "+res.status);
+      const data=res.data||{};
+      for(const row of(data.data||[])){
+        const e=parseFloat(row.epss),pc=parseFloat(row.percentile);
+        if(isFinite(e))out.set(String(row.cve).toUpperCase(),
+          {epss:clamp(e,0,1),percentile:isFinite(pc)?clamp(pc,0,1):null,date:row.date||null});
+      }
+    }catch(e){failed=true}
+  }
+  return{map:out,failed};
+}
+async function enrich(){
+  if(busy)return;
+  if(!items.length){toast(t("emptyT"));return}
+  busy=true;$("enrichBtn").disabled=true;$("loadKevBtn").disabled=true;$("syncState").textContent=t("syncing");
+  let kevHits=0,epssGot=0,kevFailed=false,epssFailed=false,epssMissing=0,kevOk=false,epssOk=false;
+  try{
+    try{const{vulns,source}=await fetchKev();kevHits=setCatalog(vulns,source);kevOk=true}
+    catch(e){
+      kevFailed=true;
+      if(kevCatalog){kevHits=0;for(const it of items){it.kev=kevByCve.get(it.cve)||null;it.kevChecked=true;if(it.kev)kevHits++}}
+    }
+    try{
+      const cves=[...new Set(items.map(i=>i.cve))];
+      const{map,failed}=await fetchEpss(cves);
+      epssFailed=failed;epssOk=map.size>0;
+      const gotCves=new Set();
+      for(const it of items){const r=map.get(it.cve);
+        if(r){it.epss=r.epss;it.percentile=r.percentile;it.epssDate=r.date;gotCves.add(it.cve)}}
+      epssGot=gotCves.size;epssMissing=cves.length-gotCves.size;
+    }catch(e){epssFailed=true}
+    if(kevOk||epssOk)lastSync=new Date().toISOString();
+    save();
+    addLog("logEnrich",`${kevHits} ${t("kevHits")} · ${epssGot} ${t("epssGot")}${kevFailed?" · "+t("kevFailShort"):""}${epssFailed?" · "+t("epssFailShort"):""}`);
+    renderAll();
+    const head=(kevFailed||epssFailed)?t("partialSync"):t("enriched");
+    toast(`${head}: ${kevHits} ${t("kevHits")} · ${epssGot} ${t("epssGot")}`+
+      (epssMissing?` · ${epssMissing} ${t("epssMissing")}`:"")+
+      (kevFailed?" — "+t("errKev"):"")+(epssFailed?" — "+t("errEpss"):""));
+  }finally{busy=false;$("enrichBtn").disabled=false;$("loadKevBtn").disabled=false}
+}
+function download(name,content,type){
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+function exportCsv(){
+  if(!items.length){toast(t("exportEmpty"));return}
+  const head="cve,asset,exposure,criticality,priority,score,provisional,kev,ransomware,epss,epss_percentile,epss_date,cvss,status,added_at,sla_due,overdue,cisa_due,vendor,product,required_action";
+  const q=v=>{let s=String(v==null?"":v);if(/^[\s]*[=+\-@\t\r|%]/.test(s))s="'"+s;return`"${s.replace(/"/g,'""')}"`};
+  const rows=sortedItems().map(i=>{const s=scoreItem(i),d=slaDue(i);
+    return[i.cve,i.asset,i.exposure,i.criticality,s.priority,s.score,s.provisional?"yes":"no",i.kev?"yes":(i.kevChecked?"no":"unchecked"),
+      i.kev?(i.kev.knownRansomwareCampaignUse==="Known"?"known":"unknown"):"",
+      typeof i.epss==="number"?i.epss:"",typeof i.percentile==="number"?i.percentile:"",i.epssDate||"",
+      typeof i.cvss==="number"?i.cvss:"",i.status,i.addedAt,d.due,d.overdue?"yes":"no",i.kev?i.kev.dueDate:"",i.kev?i.kev.vendorProject:"",i.kev?i.kev.product:"",i.kev?i.kev.requiredAction:""].map(q).join(",")});
+  download("vulnerability-priorities-"+new Date().toISOString().slice(0,10)+".csv","\ufeff"+head+"\n"+rows.join("\n"),"text/csv;charset=utf-8");
+  addLog("logExport","CSV ("+rows.length+")");
+}
+function exportJson(){
+  if(!items.length){toast(t("exportEmpty"));return}
+  download("vulnerability-priorities-"+new Date().toISOString().slice(0,10)+".json",JSON.stringify({generatedAt:new Date().toISOString(),by:"Programmer Mortada",
+    items:sortedItems().map(i=>({...i,...scoreItem(i),sla:slaDue(i)}))},null,2),"application/json");
+  addLog("logExport","JSON ("+items.length+")");
+}
+/* ===== CVSS UI ===== */
+const CVSS_DEFS=[
+ ["AV",{ar:"متجه الهجوم",en:"Attack Vector"},{N:{ar:"شبكة",en:"Network"},A:{ar:"مجاور",en:"Adjacent"},L:{ar:"محلي",en:"Local"},P:{ar:"مادي",en:"Physical"}}],
+ ["AC",{ar:"تعقيد الهجوم",en:"Attack Complexity"},{L:{ar:"منخفض",en:"Low"},H:{ar:"عالٍ",en:"High"}}],
+ ["PR",{ar:"الامتيازات المطلوبة",en:"Privileges Required"},{N:{ar:"لا شيء",en:"None"},L:{ar:"منخفضة",en:"Low"},H:{ar:"عالية",en:"High"}}],
+ ["UI",{ar:"تفاعل المستخدم",en:"User Interaction"},{N:{ar:"لا شيء",en:"None"},R:{ar:"مطلوب",en:"Required"}}],
+ ["S",{ar:"النطاق",en:"Scope"},{U:{ar:"غير متغير",en:"Unchanged"},C:{ar:"متغير",en:"Changed"}}],
+ ["C",{ar:"أثر السرية",en:"Confidentiality"},{N:{ar:"لا شيء",en:"None"},L:{ar:"منخفض",en:"Low"},H:{ar:"عالٍ",en:"High"}}],
+ ["I",{ar:"أثر السلامة",en:"Integrity"},{N:{ar:"لا شيء",en:"None"},L:{ar:"منخفض",en:"Low"},H:{ar:"عالٍ",en:"High"}}],
+ ["A",{ar:"أثر التوفر",en:"Availability"},{N:{ar:"لا شيء",en:"None"},L:{ar:"منخفض",en:"Low"},H:{ar:"عالٍ",en:"High"}}]];
+let cvssM={AV:"N",AC:"L",PR:"N",UI:"N",S:"U",C:"H",I:"H",A:"H"};
+function renderCvss(){
+  $("cvssControls").innerHTML=CVSS_DEFS.map(([k,label,opts])=>
+    `<label class="f">${esc(label[lang])} <span class="mono mut">${k}</span></label>
+     <div class="seg" role="group" aria-label="${esc(label[lang])}">${Object.entries(opts).map(([v,l])=>
+       `<button type="button" data-cvss="${k}:${v}" aria-pressed="${cvssM[k]===v}">${esc(l[lang])} <span class="mono">${v}</span></button>`).join("")}</div>`).join("");
+  $("cvssControls").querySelectorAll("[data-cvss]").forEach(b=>b.addEventListener("click",()=>{
+    const[k,v]=b.dataset.cvss.split(":");cvssM[k]=v;renderCvss();
+  }));
+  const score=cvss31(cvssM);
+  $("cvssScore").textContent=score.toFixed(1);
+  $("cvssScore").style.color={sevNone:"var(--mut)",sevLow:"#3ddc97",sevMed:"#ffd166",sevHigh:"#ff9f43",sevCrit:"#ff4d5e"}[severity(score)];
+  const sev=$("cvssSev");sev.textContent=t(severity(score));
+  sev.className="badge "+({sevNone:"b-mut",sevLow:"b-P4",sevMed:"b-P3",sevHigh:"b-P2",sevCrit:"b-P1"})[severity(score)];
+  if(document.activeElement!==$("cvssVector"))$("cvssVector").value=cvssVector(cvssM);
+}
+/* ===== language & tabs ===== */
+function applyLang(){
+  document.documentElement.lang=lang;document.documentElement.dir=I18N[lang].dir;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=t(el.dataset.i18n)});
+  document.querySelectorAll("[data-i18n-ph]").forEach(el=>{el.placeholder=t(el.dataset.i18nPh)});
+  $("langBtn").textContent=I18N[lang].langBtn;
+  document.title=t("title")+" — "+t("credit");
+  $("dashCard").setAttribute("aria-label",t("dashLbl"));
+  $("filterP").setAttribute("aria-label",t("prioFilter"));
+  $("filterS").setAttribute("aria-label",t("statusFilter"));
+  $("filterQ").setAttribute("aria-label",t("searchLbl"));
+  $("catQ").setAttribute("aria-label",t("catSearchLbl"));
+  $("catFilter").setAttribute("aria-label",t("catFilterLbl"));
+  $("sabClose").setAttribute("aria-label",t("closeSab"));
+  $("sabBtn").setAttribute("aria-label",t("openSab"));
+  $("sabPanel").setAttribute("aria-label",t("sabName"));
+  $("sabInput").setAttribute("aria-label",t("sabName"));
+  $("importText").placeholder="CVE-2024-3400\nCVE-2023-44487, fw-01";
+  try{localStorage.setItem(LS+".lang",lang)}catch(e){}
+  renderAll();renderCvss();renderChips();
+}
+const tabEls=[...document.querySelectorAll(".tab")];
+tabEls.forEach((tab,idx)=>tab.addEventListener("keydown",e=>{
+  let n=null;
+  if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const d=(e.key==="ArrowRight")!==(document.documentElement.dir==="rtl")?1:-1;n=(idx+d+tabEls.length)%tabEls.length}
+  else if(e.key==="Home")n=0;else if(e.key==="End")n=tabEls.length-1;
+  if(n!==null){e.preventDefault();tabEls[n].focus();tabEls[n].click()}
+}));
+tabEls.forEach(tab=>tab.addEventListener("click",()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x===tab?"true":"false"));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id==="panel-"+tab.dataset.tab));
+}));
+$("langBtn").addEventListener("click",()=>{lang=lang==="ar"?"en":"ar";applyLang()});
+$("printBtn").addEventListener("click",()=>window.print());
+let printOpened=[];
+window.addEventListener("beforeprint",()=>{printOpened=[...document.querySelectorAll("details:not([open])")];printOpened.forEach(d=>d.open=true)});
+window.addEventListener("afterprint",()=>{printOpened.forEach(d=>d.open=false);printOpened=[]});
+/* ===== wire actions ===== */
+$("importBtn").addEventListener("click",()=>{
+  const{items:parsed,invalid,warnings}=parseImport($("importText").value);
+  if(!parsed.length){toast(t("noneFound"));return}
+  const r=addItems(parsed,true);
+  addLog("logImport",`${r.added} ${t("addedN")} · ${r.merged} ${t("mergedN")} · ${invalid} ${t("invalidN")}${warnings?" · "+warnings+" "+t("warnN"):""}`);
+  toast(`${t("addedN")} ${r.added} · ${t("mergedN")} ${r.merged} · ${invalid} ${t("invalidN")}${warnings?" · ⚠️ "+warnings+" "+t("warnN"):""}`);
+  $("importText").value="";
+});
+$("importFile").addEventListener("change",e=>{
+  const f=e.target.files[0];e.target.value="";if(!f)return;
+  if(f.size>8*1024*1024){toast(t("fileBig"));return}
+  f.text().then(txt=>{$("importText").value=txt;$("importBtn").click()}).catch(()=>toast(t("fileBad")));
+});
+$("addBtn").addEventListener("click",()=>{
+  const cve=normCve($("oneCve").value);
+  if(!cve){toast(t("badCve"));$("oneCve").focus();return}
+  const cvRaw=$("oneCvss").value.trim();let cv=null;
+  if(cvRaw!==""){cv=parseFloat(cvRaw);if(isNaN(cv)||cv<0||cv>10){toast(t("badCvss"));return}}
+  const r=addItems([{cve,asset:$("oneAsset").value,exposure:$("oneExposure").value,criticality:$("oneCrit").value,cvss:cv}],true);
+  addLog("logAdd",cve);
+  if(r.added){$("oneCve").value="";$("oneCvss").value=""}
+});
+$("oneCve").addEventListener("keydown",e=>{if(e.key==="Enter")$("addBtn").click()});
+$("enrichBtn").addEventListener("click",enrich);
+$("loadKevBtn").addEventListener("click",loadKev);
+$("kevFile").addEventListener("change",e=>{
+  const f=e.target.files[0];e.target.value="";if(!f)return;
+  if(f.size>8*1024*1024){toast(t("fileBig"));return}
+  f.text().then(txt=>{
+    const data=JSON.parse(txt);const vulns=sanitizeKev(Array.isArray(data)?data:data.vulnerabilities);
+    if(!vulns||!vulns.length)throw new Error("bad");
+    setCatalog(vulns,"KEV JSON (upload)");toast(`${t("catalogLoaded")}: ${vulns.length.toLocaleString("en-US")} ${t("entries")}`);
+  }).catch(()=>toast(t("fileBad")));
+});
+["filterP","filterS"].forEach(id=>$(id).addEventListener("change",renderTable));
+let dq=null;$("filterQ").addEventListener("input",()=>{clearTimeout(dq);dq=setTimeout(()=>{renderTable();animateBars()},150)});
+let dc=null;$("catQ").addEventListener("input",()=>{clearTimeout(dc);dc=setTimeout(renderCatalog,150)});
+$("catFilter").addEventListener("change",renderCatalog);
+$("parseVectorBtn").addEventListener("click",()=>{
+  const m=parseCvssVector($("cvssVector").value);
+  if(!m){toast(t("vectorBad"));return}
+  cvssM=m;renderCvss();
+});
+$("copyVectorBtn").addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText(cvssVector(cvssM)+" ("+cvss31(cvssM).toFixed(1)+")");toast(t("copied"))}
+  catch(e){toast(t("copyFail"))}
+});
+$("applyCvssBtn").addEventListener("click",()=>{
+  const cve=normCve($("applyCve").value);
+  if(!cve){toast(t("badCve"));return}
+  const targets=items.filter(i=>i.cve===cve);
+  if(!targets.length){toast(t("notInList"));return}
+  const score=cvss31(cvssM);
+  targets.forEach(i=>i.cvss=score);save();
+  addLog("logCvss",`${cve} = ${score.toFixed(1)}`);
+  renderAll();toast(`${t("appliedCvss")} ${cve}: ${score.toFixed(1)}`);
+});
+$("exportCsvBtn").addEventListener("click",exportCsv);
+$("exportJsonBtn").addEventListener("click",exportJson);
+$("copyPlanBtn").addEventListener("click",async()=>{
+  const plan=planText();if(!plan){toast(t("planEmpty"));return}
+  try{await navigator.clipboard.writeText(t("planT")+"\n"+plan+"\n— "+t("credit"));toast(t("copied"))}
+  catch(e){toast(t("copyFail"))}
+});
+$("clearBtn").addEventListener("click",()=>{
+  if(busy)return;
+  if(!confirm(t("confirmClear")))return;
+  items=[];log=[];lastSync=null;kevCatalog=null;kevByCve=new Map();kevMeta=null;sabHistory.length=0;tableLimit=200;save();renderAll();toast(t("cleared"));
+});
+
+/* ===== Sabouna AI ===== */
+const sabHistory=[];let sabBusy=false;
+function sabAdd(text,who){
+  const d=document.createElement("div");d.className="msg "+who;d.textContent=text;
+  $("sabMsgs").appendChild(d);$("sabMsgs").scrollTop=$("sabMsgs").scrollHeight;return d;
+}
+function renderChips(){
+  $("sabChips").innerHTML=I18N[lang].chips.map(c=>`<button type="button" class="chip">${esc(c)}</button>`).join("");
+  $("sabChips").querySelectorAll(".chip").forEach(ch=>ch.addEventListener("click",()=>sabAsk(ch.textContent)));
+}
+function sabLocal(q){
+  const s=q.toLowerCase();const ar=lang==="ar";const st=stats();
+  const has=(...ws)=>ws.some(w=>s.includes(w));
+  if(has("اسمك","من أنت","من انت","من صنعك","من طورك","من المبرمج","من صانعك","your name","who are you","who made you","who developed you","who created you","who built you")||s.trim()==="صابونة"||s.trim()==="sabouna")
+    return ar?"أنا صابونة AI، مساعد هذا المشروع، وصانعي ومطوّري هو المبرمج مرتضى. أجيب محلياً عن ثغراتك والمشروع من بياناتك الحية، والأسئلة العامة أرسلها لخدمة صابونة."
+             :"I'm Sabouna AI, this project's assistant, made and developed by Programmer Mortada. I answer vulnerability and project questions locally from your live data; general questions go to the Sabouna service.";
+  if(has("أخطر","اخطر","most dangerous","worst","top vulnerab","highest priority")){
+    if(!items.length)return ar?"قائمتك فارغة بعد — أضف معرفات CVE من تبويب الفرز ثم اضغط «إثراء حي» وسأسمّي لك الأخطر من بياناتك الحقيقية.":"Your list is empty — add CVE IDs in the Triage tab, press Live enrich, and I will name the most dangerous from your real data.";
+    const act=sortedItems().filter(i=>i.status==="open"||i.status==="mitigated");const top=act[0]||sortedItems()[0],sc=scoreItem(top),d=slaDue(top);
+    return ar?`أخطر ثغرة عندك: ${top.cve}${top.asset?" على "+top.asset:""} — أولوية ${sc.priority} بدرجة ${sc.score}/100. ${top.kev?"هي في كتالوج KEV أي مستغَلّة فعلياً"+(top.kev.knownRansomwareCampaignUse==="Known"?" ومرتبطة بحملات فدية":"")+".":"ليست مؤكدة في KEV"+(top.kevChecked?".":" (لم تُفحص بعد — اضغط إثراء حي).")} EPSS: ${typeof top.epss==="number"?(top.epss*100).toFixed(2)+"%":"غير معروف"}، CVSS: ${typeof top.cvss==="number"?top.cvss.toFixed(1):"غير معروف"}. استحقاق SLA: ${d.due}${d.overdue?" (متأخرة!)":""}.`
+             :`Your most dangerous vulnerability: ${top.cve}${top.asset?" on "+top.asset:""} — ${sc.priority}, score ${sc.score}/100. ${top.kev?"It is in the KEV catalog, i.e. actually exploited"+(top.kev.knownRansomwareCampaignUse==="Known"?" and ransomware-linked":"")+".":"Not confirmed in KEV"+(top.kevChecked?".":" (unchecked yet — press Live enrich).")} EPSS: ${typeof top.epss==="number"?(top.epss*100).toFixed(2)+"%":"unknown"}, CVSS: ${typeof top.cvss==="number"?top.cvss.toFixed(1):"unknown"}. SLA due: ${d.due}${d.overdue?" (overdue!)":""}.`;
+  }
+  if(has("متأخر","متاخر","overdue")||/\bsla\b/.test(s)){
+    const over=sortedItems().map(i=>({...i,...scoreItem(i),sla:slaDue(i)})).filter(i=>i.sla.overdue);
+    if(!items.length)return ar?"لا ثغرات متتبَّعة بعد، فلا شيء متأخر. أضف CVE وابدأ الفرز.":"No tracked vulnerabilities yet, so nothing is overdue. Add CVEs and start triaging.";
+    if(!over.length)return ar?`لا شيء متأخر عن SLA حالياً من أصل ${st.total} ثغرة متتبَّعة. أحسنت — واصل الإثراء الحي دورياً لأن KEV يتحدث باستمرار.`:`Nothing is past SLA right now out of ${st.total} tracked vulnerabilities. Keep enriching periodically — KEV updates continuously.`;
+    return (ar?`عندك ${over.length} ثغرة متأخرة عن SLA:\n`:`You have ${over.length} vulnerabilities past SLA:\n`)+
+      over.map(i=>`• ${i.cve} [${i.priority}] — ${ar?"متأخرة":"overdue by"} ${i.sla.daysOver} ${t("days")}`).join("\n");
+  }
+  const cveMatch=q.toUpperCase().match(/CVE-\d{4}-\d{4,}/);
+  if(cveMatch){
+    const it=items.find(i=>i.cve===cveMatch[0]);
+    if(it){const sc=scoreItem(it),d=slaDue(it);
+      return ar?`${it.cve}: أولوية ${sc.priority}، درجة ${sc.score}/100، حالة ${t({open:"stOpen",mitigated:"stMit",patched:"stPatch",accepted:"stAcc"}[it.status])}. ${it.kev?"في KEV — "+it.kev.vendorProject+" "+it.kev.product+"، إجراء CISA: "+(it.kev.requiredAction||"—"):(it.kevChecked?"ليست في KEV.":"KEV غير مفحوص بعد.")} EPSS ${typeof it.epss==="number"?(it.epss*100).toFixed(2)+"%":"—"}، CVSS ${typeof it.cvss==="number"?it.cvss.toFixed(1):"—"}، SLA حتى ${d.due}.`
+               :`${it.cve}: ${sc.priority}, score ${sc.score}/100, status ${it.status}. ${it.kev?"In KEV — "+it.kev.vendorProject+" "+it.kev.product+", CISA action: "+(it.kev.requiredAction||"—"):(it.kevChecked?"Not in KEV.":"KEV unchecked yet.")} EPSS ${typeof it.epss==="number"?(it.epss*100).toFixed(2)+"%":"—"}, CVSS ${typeof it.cvss==="number"?it.cvss.toFixed(1):"—"}, SLA by ${d.due}.`;
+    }
+    const kv=kevByCve.get(cveMatch[0]);
+    if(kv)return ar?`${kv.cveID} موجودة في كتالوج KEV: ${kv.vendorProject} — ${kv.product}. ${kv.vulnerabilityName}. أُضيفت ${kv.dateAdded}، استحقاق CISA ${kv.dueDate}. أضفها من تبويب الكتالوج لفرزها مع أصولك.`
+                    :`${kv.cveID} is in the KEV catalog: ${kv.vendorProject} — ${kv.product}. ${kv.vulnerabilityName}. Added ${kv.dateAdded}, CISA due ${kv.dueDate}. Add it from the Catalog tab to triage it with your assets.`;
+    return ar?`${cveMatch[0]} ليست في قائمتك${kevCatalog?" ولا في كتالوج KEV المحمّل":" وكتالوج KEV غير محمّل بعد"}. أضفها من تبويب الفرز واضغط «إثراء حي» لفحصها فعلياً.`
+             :`${cveMatch[0]} is not in your list${kevCatalog?" nor in the loaded KEV catalog":" and the KEV catalog is not loaded yet"}. Add it in Triage and press Live enrich to check it for real.`;
+  }
+  if(has("الفرق","kev","epss","cvss")&&(has("فرق","معنى","ما هو","ما هي","difference","mean","what")||/\bvs\b/.test(s))){
+    return ar?"ثلاث إشارات تجيب أسئلة مختلفة:\n• KEV (من CISA): استغلال مؤكد في الواقع — إن وُجدت الثغرة فيه فهي تُستغَل فعلاً، أصلحها أولاً.\n• EPSS (من FIRST): احتمال أن تُستغَل الثغرة خلال 30 يوماً القادمة (0–100%).\n• CVSS: شدة الضرر المحتمل لو استُغلت (0–10)، لا علاقة له باحتمال الاستغلال.\nهذا المشروع يدمجها مع تعرّض أصلّك وأهميته في درجة واحدة شفافة."
+             :"Three signals answering different questions:\n• KEV (CISA): confirmed exploitation in the wild — if listed, it is being exploited; fix first.\n• EPSS (FIRST): probability of exploitation in the next 30 days (0–100%).\n• CVSS: potential damage severity if exploited (0–10), unrelated to likelihood.\nThis project merges them with your asset exposure and criticality into one transparent score.";
+  }
+  if(has("تُحسب","تحسب","الدرجة","formula","حساب الدرجة","حساب الأولوية")||/\bscore\b.*\b(comput|calculat|formula)/.test(s)||/how is the score/.test(s)){
+    return ar?"الدرجة من 100 ومكوناتها ظاهرة: في KEV ‏35 نقطة، مرتبطة بفدية +10، EPSS حتى 30 (الاحتمال×30)، CVSS حتى 15 (الدرجة×1.5)، مكشوف للإنترنت 6 والداخلي 2، وأهمية الأصل حتى 4. الأولوية: P1 من 70 أو KEV مكشوفة للإنترنت (SLA ‏3 أيام)، P2 من 50 أو أي KEV (14 يوماً)، P3 من 30 (30 يوماً)، والباقي P4 (90 يوماً). إن نقص EPSS أو CVSS أو فحص KEV فالدرجة «مؤقتة» وتُوسم كذلك."
+             :"Score out of 100, components visible: in KEV 35, ransomware-linked +10, EPSS up to 30 (probability×30), CVSS up to 15 (score×1.5), internet-facing 6 vs internal 2, asset criticality up to 4. Priority: P1 from 70 or internet-facing KEV (3-day SLA), P2 from 50 or any KEV (14 days), P3 from 30 (30 days), rest P4 (90 days). Missing EPSS, CVSS or KEV check marks the score provisional.";
+  }
+  if(has("لوحة التحكم","ملخص لوحتي","لخّص لوحتي","لخص لوحتي","dashboard","summarize my","summary of my")){
+    if(!items.length)return ar?"لوحتك فارغة: 0 ثغرة متتبَّعة. الصق CVE في تبويب الفرز واضغط «إثراء حي» لتمتلئ اللوحة بمؤشرات حقيقية.":"Your dashboard is empty: 0 tracked vulnerabilities. Paste CVEs in Triage and press Live enrich to fill it with real indicators.";
+    return ar?`ملخص لوحتك: ${st.total} ثغرة متتبَّعة (${st.open} مفتوحة)، ${st.kev} في KEV مستغَلّة فعلياً، ${st.ransom} مرتبطة بفدية، ${st.p1} بأولوية P1، ${st.over} متأخرة عن SLA، متوسط EPSS ${st.avgEpss==null?"غير معروف بعد":(st.avgEpss*100).toFixed(1)+"%"}. كتالوج KEV ${kevCatalog?"محمّل ("+kevCatalog.length+" إدخالاً)":"غير محمّل بعد — اضغط إثراء حي"}.`
+             :`Your dashboard: ${st.total} tracked (${st.open} open), ${st.kev} in KEV actually exploited, ${st.ransom} ransomware-linked, ${st.p1} at P1, ${st.over} past SLA, average EPSS ${st.avgEpss==null?"unknown yet":(st.avgEpss*100).toFixed(1)+"%"}. KEV catalog ${kevCatalog?"loaded ("+kevCatalog.length+" entries)":"not loaded yet — press Live enrich"}.`;
+  }
+  if(has("أستخدم المشروع","استخدم المشروع","كيف أستخدم","كيف استخدم","طريقة الاستخدام","how do i use","how to use","use this project","use the project","ابدأ منين","من أين أبدأ")){
+    return I18N[lang].howSteps.join("\n");
+  }
+  if(has("خصوصية","بياناتي","privacy","data leave","تغادر")){
+    return ar?"بيانات أصولك وثغراتك تبقى في متصفحك (localStorage). ما يخرج فقط: طلب كتالوج KEV العام من CISA، ومعرفات CVE وحدها لجلب EPSS من FIRST، وسؤال عام تكتبه هنا فيُرسل لخدمة صابونة. لا مفتاح API ولا حساب مطلوب منك أبداً."
+             :"Your asset and vulnerability data stays in your browser (localStorage). Only these leave: the public KEV catalog request to CISA, CVE IDs alone to fetch EPSS from FIRST, and a general question you type here, sent to the Sabouna service. No API key or account is ever required from you.";
+  }
+  return null;
+}
+async function sabAsk(q){
+  q=String(q||"").trim();if(!q)return;
+  sabAdd(q,"me");$("sabInput").value="";
+  const local=sabLocal(q);
+  if(local){sabAdd(local,"bot");return} /* local project data never leaves the device */
+  if(sabBusy){sabAdd(t("unavail"),"bot");return}sabBusy=true;
+  const think=sabAdd("","bot");think.innerHTML=`<span class="typing" aria-label="${esc(t("thinking"))}"><i></i><i></i><i></i></span>`;
+  try{
+    const res=await fetchJsonTimeout("https://sabouna-ai-production.up.railway.app/api/assistant/chat",{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({message:q,project:"vuln-prioritization-studio",lang,history:sabHistory.slice(-10)})},30000);
+    const data=res.data||{};
+    if(res.ok&&typeof data.reply==="string"&&data.reply){think.textContent=data.reply;sabHistory.push({role:"user",content:q},{role:"assistant",content:data.reply});if(sabHistory.length>20)sabHistory.splice(0,sabHistory.length-20)}
+    else think.textContent=(typeof data.error==="string"&&data.error)?data.error:t("unavail");
+  }catch(e){think.textContent=t("unavail")}
+  finally{sabBusy=false}
+  $("sabMsgs").scrollTop=$("sabMsgs").scrollHeight;
+}
+let sabOpened=false;
+function sabToggle(open){
+  const panel=$("sabPanel"),btn=$("sabBtn");
+  const willOpen=open!==undefined?open:!panel.classList.contains("on");
+  panel.classList.toggle("on",willOpen);
+  btn.setAttribute("aria-expanded",String(willOpen));
+  if(willOpen){panel.removeAttribute("inert");if(!sabOpened){sabOpened=true;sabAdd(t("greet"),"bot")}$("sabInput").focus()}
+  else{panel.setAttribute("inert","");btn.focus()}
+}
+$("sabBtn").addEventListener("click",()=>sabToggle());
+$("sabClose").addEventListener("click",()=>sabToggle(false));
+$("sabSend").addEventListener("click",()=>sabAsk($("sabInput").value));
+$("sabInput").addEventListener("keydown",e=>{if(e.key==="Enter")sabAsk($("sabInput").value)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("sabPanel").classList.contains("on"))sabToggle(false)});
+/* eyes follow pointer/touch */
+function moveEyes(x,y){
+  document.querySelectorAll("#sabBtn .pupil").forEach(p=>{
+    const r=p.parentElement.getBoundingClientRect();
+    const dx=x-(r.left+r.width/2),dy=y-(r.top+r.height/2);
+    const d=Math.hypot(dx,dy)||1,lim=3.4;
+    p.style.transform=`translate(${dx/d*lim}px,${dy/d*lim}px)`;
+  });
+}
+let eyeRaf=null;
+function queueEyes(x,y){if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  if(eyeRaf)return;eyeRaf=requestAnimationFrame(()=>{eyeRaf=null;moveEyes(x,y)})}
+document.addEventListener("pointermove",e=>queueEyes(e.clientX,e.clientY),{passive:true});
+document.addEventListener("pointerdown",e=>queueEyes(e.clientX,e.clientY),{passive:true});
+document.addEventListener("touchmove",e=>{if(e.touches[0])queueEyes(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+document.addEventListener("touchstart",e=>{if(e.touches[0])queueEyes(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+/* init */
+applyLang();
+if(!log.length)addLog("logInit","KEV + EPSS + CVSS");
+</script>
+</body>
+</html>
