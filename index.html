@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>استوديو أولويات الثغرات KEV + EPSS + CVSS | Vulnerability Prioritization Studio — المبرمج مرتضى</title>
-<meta name="description" content="رتّب ثغراتك بما يُستغَل فعلياً: كتالوج CISA KEV الحي + احتمال الاستغلال EPSS من FIRST + خطورة CVSS 3.1، بلوحة تحكم حقيقية. By Programmer Mortada.">
+<title>استوديو أولويات الثغرات KEV + EPSS + CVSS | Vulnerability Prioritization Studio — المطور مرتضى</title>
+<meta name="description" content="رتّب ثغراتك بما يُستغَل فعلياً: كتالوج CISA KEV الحي + احتمال الاستغلال EPSS من FIRST + خطورة CVSS 3.1، بلوحة تحكم حقيقية. By Developer Mortada.">
 <style>
 :root{--bg:#070b16;--bg2:#0b1224;--card:rgba(255,255,255,.055);--card2:rgba(255,255,255,.09);--line:rgba(148,184,255,.18);--txt:#eef3ff;--mut:#9fb0d0;--acc:#38e1c6;--acc2:#6ea8ff;--red:#ff4d5e;--org:#ff9f43;--yel:#ffd166;--grn:#3ddc97;--rad:18px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -279,7 +279,7 @@ footer{margin-top:22px;color:var(--mut);text-align:center;line-height:1.9;font-s
 const I18N={
 ar:{dir:"rtl",langBtn:"English",title:"استوديو أولويات الثغرات — KEV + EPSS + CVSS",
 subtitle:"رتّب إصلاح الثغرات بما يُستغَل فعلياً لا برقم الخطورة وحده: كتالوج CISA KEV الحي للثغرات المستغَلّة في الواقع، واحتمال الاستغلال EPSS من FIRST، وخطورة CVSS 3.1، مع تعرّض أصولك وأهميتها — وكل الحسابات شفافة وتعمل في متصفحك.",
-credit:"المبرمج مرتضى | Programmer Mortada",print:"🖨️ طباعة",
+credit:"المطور مرتضى | Developer Mortada",print:"🖨️ طباعة",
 dash:"لوحة التحكم الحية",dashHint:"مؤشرات محسوبة لحظياً من ثغراتك المتتبَّعة وحالة مزامنة كتالوج KEV. لا أرقام زينة: كل رقم هنا من بياناتك الفعلية. مؤشرا P1 والتأخير للمفتوحة فقط، وبقية المؤشرات والرسوم لكل الحالات.",
 chPriority:"التوزيع حسب الأولوية",chEpss:"توزيع احتمال الاستغلال EPSS",chVendors:"أكثر المورّدين في قائمتك (من KEV)",chYears:"إضافات KEV حسب سنة CVE في قائمتك",
 tabTriage:"🎯 فرز الثغرات",tabCatalog:"🛰️ كتالوج KEV الحي",tabCvss:"🧮 حاسبة CVSS 3.1",tabReport:"📋 خطة الإصلاح والتقرير",
@@ -335,7 +335,7 @@ prioFilter:"فلتر الأولوية",statusFilter:"فلتر الحالة",sear
 chips:["ما أخطر ثغرة عندي؟","ما المتأخر عن SLA؟","ما الفرق بين KEV وEPSS وCVSS؟","كيف تُحسب الدرجة؟","لخّص لوحة التحكم","كيف أستخدم المشروع؟"]},
 en:{dir:"ltr",langBtn:"العربية",title:"Vulnerability Prioritization Studio — KEV + EPSS + CVSS",
 subtitle:"Patch in the order attackers actually exploit, not by severity alone: the live CISA KEV catalog of known-exploited flaws, FIRST EPSS exploitation probability, and CVSS 3.1 severity, combined with your asset exposure and criticality — every score transparent, computed in your browser.",
-credit:"Programmer Mortada | المبرمج مرتضى",print:"🖨️ Print",
+credit:"Developer Mortada | المطور مرتضى",print:"🖨️ Print",
 dash:"Live dashboard",dashHint:"Indicators computed in real time from your tracked vulnerabilities and the KEV catalog sync state. No decorative numbers: everything here comes from your actual data. P1 and overdue KPIs count open items only; other indicators and charts cover all statuses.",
 chPriority:"Distribution by priority",chEpss:"EPSS exploitation-probability distribution",chVendors:"Top vendors in your list (from KEV)",chYears:"KEV entries in your list by CVE year",
 tabTriage:"🎯 Triage",tabCatalog:"🛰️ Live KEV catalog",tabCvss:"🧮 CVSS 3.1 calculator",tabReport:"📋 Remediation plan & report",
@@ -916,7 +916,7 @@ function exportCsv(){
 }
 function exportJson(){
   if(!items.length){toast(t("exportEmpty"));return}
-  download("vulnerability-priorities-"+new Date().toISOString().slice(0,10)+".json",JSON.stringify({generatedAt:new Date().toISOString(),by:"Programmer Mortada",
+  download("vulnerability-priorities-"+new Date().toISOString().slice(0,10)+".json",JSON.stringify({generatedAt:new Date().toISOString(),by:"Developer Mortada",
     items:sortedItems().map(i=>({...i,...scoreItem(i),sla:slaDue(i)}))},null,2),"application/json");
   addLog("logExport","JSON ("+items.length+")");
 }
@@ -1068,8 +1068,8 @@ function sabLocal(q){
   const s=q.toLowerCase();const ar=lang==="ar";const st=stats();
   const has=(...ws)=>ws.some(w=>s.includes(w));
   if(has("اسمك","من أنت","من انت","من صنعك","من طورك","من المبرمج","من صانعك","your name","who are you","who made you","who developed you","who created you","who built you")||s.trim()==="صابونة"||s.trim()==="sabouna")
-    return ar?"أنا صابونة AI، مساعد هذا المشروع، وصانعي ومطوّري هو المبرمج مرتضى. أجيب محلياً عن ثغراتك والمشروع من بياناتك الحية، والأسئلة العامة أرسلها لخدمة صابونة."
-             :"I'm Sabouna AI, this project's assistant, made and developed by Programmer Mortada. I answer vulnerability and project questions locally from your live data; general questions go to the Sabouna service.";
+    return ar?"أنا صابونة AI، مساعد هذا المشروع، وصانعي ومطوّري هو المطور مرتضى. أجيب محلياً عن ثغراتك والمشروع من بياناتك الحية، والأسئلة العامة أرسلها لخدمة صابونة."
+             :"I'm Sabouna AI, this project's assistant, made and developed by Developer Mortada. I answer vulnerability and project questions locally from your live data; general questions go to the Sabouna service.";
   if(has("أخطر","اخطر","most dangerous","worst","top vulnerab","highest priority")){
     if(!items.length)return ar?"قائمتك فارغة بعد — أضف معرفات CVE من تبويب الفرز ثم اضغط «إثراء حي» وسأسمّي لك الأخطر من بياناتك الحقيقية.":"Your list is empty — add CVE IDs in the Triage tab, press Live enrich, and I will name the most dangerous from your real data.";
     const act=sortedItems().filter(i=>i.status==="open"||i.status==="mitigated");const top=act[0]||sortedItems()[0],sc=scoreItem(top),d=slaDue(top);

@@ -1,6 +1,6 @@
 # استوديو أولويات الثغرات — KEV + EPSS + CVSS | Vulnerability Prioritization Studio
 
-**المبرمج مرتضى | Programmer Mortada**
+**المطور مرتضى | Developer Mortada**
 
 🔗 المعاينة الحية | Live preview: https://murtaza-omr.github.io/vuln-prioritization-studio/
 📦 المستودع | Repository: https://github.com/Murtaza-omr/vuln-prioritization-studio
@@ -50,4 +50,4 @@ A real defensive cybersecurity analytics project: patch in the order attackers a
 > Honesty note: absence from KEV does not mean safe — KEV is a conservative confirmed-exploitation list, EPSS is a probability not a certainty, and KEV due dates bind US federal agencies and are shown as a reference.
 
 ---
-**المبرمج مرتضى | Programmer Mortada** — مشروع من برنامج المشاريع اليومية: 10 مشاريع حقيقية كل يوم.
+**المطور مرتضى | Developer Mortada** — مشروع من برنامج المشاريع اليومية: 10 مشاريع حقيقية كل يوم.
